@@ -19,18 +19,24 @@
      BACKEND CONFIG
      Leave as null to run in preview mode.
      ------------------------------------------------------------------ */
-  var SUPABASE = null;   /* e.g. { url:'https://xxxx.supabase.co', anonKey:'eyJ...' } */
+  var SUPABASE = window.OA_CONFIG || null;
+  if (SUPABASE && SUPABASE.key && !SUPABASE.anonKey) SUPABASE.anonKey = SUPABASE.key;
 
-  var CONTENT_KEY = 'oa_content_v3';
-  var SESSION_KEY = 'oa_admin_session';
-  var PWD_KEY = 'oa_admin_pwd';
-  var DEFAULT_PASSWORD = 'Abayomi2026!';
+  var SESSION_KEY = 'oa_session';      /* access + refresh token, this browser only */
+  var DRAFT_TTL = 900;                 /* seconds between saves on the server */
 
   var state = {
-    content: null,
+    content: null,      /* the draft being edited */
+    published: null,    /* what the public site is showing */
     tab: 'brand',
     dirty: false,
-    authed: false
+    authed: false,
+    user: null,         /* { id, email } */
+    role: 'editor',
+    aal: 'aal1',
+    saveTimer: null,
+    saving: false,
+    lastSavedAt: null
   };
 
   /* ------------------------------------------------------------------ */
@@ -44,6 +50,19 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function deepMerge(base, patch) {
+    Object.keys(patch || {}).forEach(function (k) {
+      var v = patch[k];
+      if (v && typeof v === 'object' && !Array.isArray(v) &&
+          base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+        deepMerge(base[k], v);
+      } else {
+        base[k] = v;
+      }
+    });
+    return base;
+  }
+
   function getPath(obj, path) {
     return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
   }
@@ -86,76 +105,305 @@
     if (e.target === $('#modal')) { $('#modal').classList.remove('on'); if (modalResolve) modalResolve(false); }
   });
 
+  function setStatus(text, pending) {
+    var b = $('#statusBadge');
+    if (!b) return;
+    b.classList.toggle('dirty', !!pending);
+    var t = $('#statusText');
+    if (t) t.textContent = text;
+  }
+
+  /* every edit path in the portal calls this, so this is where the
+     automatic save is scheduled. Nothing is left only in the browser. */
   function markDirty() {
     state.dirty = true;
-    var b = $('#statusBadge');
-    b.classList.add('dirty');
-    $('#statusText').textContent = 'Unsaved';
+    setStatus('Unsaved changes', true);
+    var sa = $('#savedAt');
+    if (sa) sa.textContent = 'Saving shortly';
+    queueSave();
+    var el = $('#publishState');
+    if (el) {
+      el.textContent = 'This version has changes that are not on the website yet.';
+      el.className = 'publish-state is-behind';
+    }
   }
+
   function markSaved() {
     state.dirty = false;
-    var b = $('#statusBadge');
-    b.classList.remove('dirty');
-    $('#statusText').textContent = 'Saved';
-    $('#savedAt').textContent = 'Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setStatus('Saved', false);
+    var sa = $('#savedAt');
+    if (sa) {
+      var when = state.lastSavedAt || (state.draftAt ? new Date(state.draftAt) : new Date());
+      sa.textContent = 'Saved to the server at ' +
+        when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    markPublished();
+  }
+
+  /* stable stringify: key order must not decide whether we say "live" */
+  function stable(o) {
+    if (o === null || typeof o !== 'object') return JSON.stringify(o);
+    if (Array.isArray(o)) return '[' + o.map(stable).join(',') + ']';
+    return '{' + Object.keys(o).sort().filter(function (k) {
+      return k !== 'addressLinesText' && k !== 'hoursLinesText';   /* editor-only helpers */
+    }).map(function (k) { return JSON.stringify(k) + ':' + stable(o[k]); }).join(',') + '}';
+  }
+
+  /* a clear signal of whether the public site matches the draft */
+  function markPublished() {
+    var el = $('#publishState');
+    if (!el) return;
+    var same = state.published && stable(state.published) === stable(state.content);
+    el.textContent = same
+      ? 'The website is showing this version.'
+      : 'The website is showing an earlier version. Press Publish to update it.';
+    el.className = 'publish-state ' + (same ? 'is-live' : 'is-behind');
   }
 
   /* ------------------------------------------------------------------ */
   /* storage                                                             */
   /* ------------------------------------------------------------------ */
-  function readLocal() {
-    try {
-      var raw = localStorage.getItem(CONTENT_KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) { return null; }
-  }
-  function writeLocal(c) {
-    try { localStorage.setItem(CONTENT_KEY, JSON.stringify(c)); return true; }
-    catch (e) { toast('This browser refused to store the changes.', true); return false; }
-  }
-
-  /* the starting text, taken from the site's own defaults */
-  function defaults() {
-    var f = document.createElement('iframe');
-    /* theme.js is loaded in the site itself; we keep a serialised copy here
-       so the portal can restore it without depending on load order */
-    return window.OA_DEFAULTS || clone(state.content);
-  }
-
-  function loadContent() {
-    var c = readLocal();
-    if (c) return c;
-    return clone(window.OA_DEFAULTS);
-  }
+  /* the starting text, from the site's own defaults */
+  function defaults() { return clone(window.OA_DEFAULTS || {}); }
 
   /* ------------------------------------------------------------------ */
-  /* auth                                                                */
+  /* account and server                                                  */
   /* ------------------------------------------------------------------ */
-  function pwdHash(s) {
-    /* small, dependency-free digest. Good enough to keep the file from
-       being read in plain text; the real gate is the backend account. */
-    var h = 5381;
-    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-    return 'h' + (h >>> 0).toString(36);
+  function api(path, opts) {
+    opts = opts || {};
+    var h = opts.headers || {};
+    h.apikey = SUPABASE.anonKey;
+    h['Content-Type'] = 'application/json';
+    if (state.tokens && state.tokens.access_token) {
+      h.Authorization = 'Bearer ' + state.tokens.access_token;
+    } else {
+      h.Authorization = 'Bearer ' + SUPABASE.anonKey;
+    }
+    if (opts.prefer) h.Prefer = opts.prefer;
+    return fetch(SUPABASE.url + path, {
+      method: opts.method || 'GET',
+      headers: h,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store'
+    }).then(function (r) {
+      if (r.status === 204) return null;
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) {
+          var err = new Error((j && (j.message || j.msg || j.error_description)) || ('Request failed (' + r.status + ')'));
+          err.status = r.status;
+          err.body = j;
+          throw err;
+        }
+        return j;
+      });
+    });
   }
-  function currentPasswordHash() {
-    try { return localStorage.getItem(PWD_KEY) || pwdHash(DEFAULT_PASSWORD); }
-    catch (e) { return pwdHash(DEFAULT_PASSWORD); }
-  }
-  function setPassword(p) {
-    try { localStorage.setItem(PWD_KEY, pwdHash(p)); return true; } catch (e) { return false; }
-  }
-  function hasSession() {
+
+  function readSession() {
     try {
       var s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-      return !!(s && s.at && (Date.now() - s.at) < 1000 * 60 * 60 * 12);
-    } catch (e) { return false; }
+      if (!s || !s.access_token) return null;
+      state.tokens = s;
+      return s;
+    } catch (e) { return null; }
   }
-  function startSession(email) {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ email: email, at: Date.now() })); } catch (e) {}
+  function writeSession(t) {
+    state.tokens = t;
+    try {
+      if (t) localStorage.setItem(SESSION_KEY, JSON.stringify(t));
+      else localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
   }
   function endSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    if (state.tokens && state.tokens.access_token) {
+      api('/auth/v1/logout', { method: 'POST' }).catch(function () {});
+    }
+    writeSession(null);
+    state.authed = false;
+    state.user = null;
+  }
+
+  /* sign in: email + password, then a six-digit code if the account has
+     two-step verification switched on */
+  function signIn(email, pw, errEl) {
+    errEl.classList.remove('show');
+    return fetch(SUPABASE.url + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE.anonKey },
+      body: JSON.stringify({ email: email, password: pw })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, j: j }; });
+    }).then(function (res) {
+      if (!res.ok) {
+        var m = (res.j && (res.j.error_description || res.j.msg)) || '';
+        errEl.textContent = /invalid/i.test(m)
+          ? 'That email and password do not match an account.'
+          : (m || 'Sign-in was not accepted.');
+        errEl.classList.add('show');
+        return false;
+      }
+      writeSession(res.j);
+      return afterSignIn(errEl);
+    }).catch(function () {
+      errEl.textContent = 'Could not reach the server. Check the connection and try again.';
+      errEl.classList.add('show');
+      return false;
+    });
+  }
+
+  function afterSignIn(errEl) {
+    return api('/auth/v1/user').then(function (u) {
+      state.user = { id: u.id, email: u.email };
+      state.factors = u.factors || [];
+      state.aal = u.aal || 'aal1';
+      return loadStaff();
+    }).then(function () {
+      return checkMfa();
+    }).then(function (needMfa) {
+      if (needMfa) {
+        $('#mfaStep').style.display = 'block';
+        $('#signinBtn').style.display = 'none';
+        errEl.classList.remove('show');
+        return false;
+      }
+      return enterApp();
+    });
+  }
+
+  function checkMfa() {
+    var verified = (state.factors || []).filter(function (f) {
+      return f.status === 'verified' && f.factor_type === 'totp';
+    });
+    if (!verified.length) return Promise.resolve(false);
+    state.mfaFactorId = verified[0].id;
+    return Promise.resolve(true);
+  }
+
+  function verifyMfa(code, errEl) {
+    errEl.classList.remove('show');
+    if (!/^\d{6}$/.test(code)) {
+      errEl.textContent = 'Enter the six-digit code from your authenticator app.';
+      errEl.classList.add('show');
+      return Promise.resolve();
+    }
+    var challenge;
+    return api('/auth/v1/factors/' + state.mfaFactorId + '/challenge', { method: 'POST', body: {} })
+      .then(function (c) {
+        challenge = c.id;
+        return api('/auth/v1/factors/' + state.mfaFactorId + '/verify', {
+          method: 'POST',
+          body: { challenge_id: challenge, code: code }
+        });
+      })
+      .then(function (res) {
+        if (res && res.access_token) writeSession(res);
+        $('#mfaStep').style.display = 'none';
+        return enterApp();
+      })
+      .catch(function (e) {
+        errEl.textContent = 'That code was not accepted. Check your authenticator app and try again.';
+        errEl.classList.add('show');
+      });
+  }
+
+  /* who is this, and what may they do? */
+  function loadStaff() {
+    return api('/rest/v1/staff?select=role,full_name,is_active&user_id=eq.' + state.user.id)
+      .then(function (rows) {
+        var row = rows && rows[0];
+        if (!row || !row.is_active) {
+          throw new Error('This account is not on the staff list. Ask the administrator to add it.');
+        }
+        state.role = row.role;
+        state.name = row.full_name || state.user.email;
+        state.mfaRequired = true;
+        return row;
+      });
+  }
+
+  function enterApp() {
+    return loadContent().then(function () {
+      state.authed = true;
+      showApp();
+      return true;
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* content: draft on the server, published copy beside it              */
+  /* ------------------------------------------------------------------ */
+  function loadContent() {
+    return Promise.all([
+      api('/rest/v1/site_content?select=content,updated_at&state=eq.draft'),
+      api('/rest/v1/site_content?select=content,updated_at&state=eq.published')
+    ]).then(function (res) {
+      var d = res[0] && res[0][0];
+      var p = res[1] && res[1][0];
+
+      /* layer the stored draft over the shipped defaults so a new field
+         added later never turns up blank */
+      var base = clone(window.OA_DEFAULTS || {});
+      state.content = d ? deepMerge(base, d.content) : base;
+      state.published = p ? p.content : clone(state.content);
+      state.publishedAt = p ? p.updated_at : null;
+      state.draftAt = d ? d.updated_at : null;
+      syncListsFromArrays();
+      markSaved();
+      return state.content;
+    }).catch(function (e) {
+      toast('Could not load the site content: ' + e.message, true);
+      state.content = clone(window.OA_DEFAULTS || {});
+      syncListsFromArrays();
+      return state.content;
+    });
+  }
+
+  function saveDraft(reason) {
+    if (!state.authed) return Promise.resolve(false);
+    state.saving = true;
+    setStatus('Saving', true);
+    return api('/rest/v1/site_content?state=eq.draft', {
+      method: 'PATCH',
+      prefer: 'return=representation',
+      body: { content: state.content }
+    }).then(function (rows) {
+      if (!rows || !rows.length) {
+        /* no draft row yet: create it */
+        return api('/rest/v1/site_content', {
+          method: 'POST', prefer: 'return=representation',
+          body: [{ state: 'draft', content: state.content }]
+        });
+      }
+      return rows;
+    }).then(function () {
+      state.dirty = false;
+      state.saving = false;
+      state.lastSavedAt = new Date();
+      state.draftAt = state.lastSavedAt.toISOString();
+      markSaved();
+      logAction('saved draft', reason || '');
+      return true;
+    }).catch(function (e) {
+      state.saving = false;
+      setStatus('Not saved', false);
+      toast('The change could not be saved: ' + e.message, true);
+      return false;
+    });
+  }
+
+  function queueSave() {
+    clearTimeout(state.saveTimer);
+    state.saveTimer = setTimeout(function () { saveDraft('automatic'); }, 1200);
+  }
+
+  function logAction(action, detail) {
+    if (!state.authed) return;
+    api('/rest/v1/audit_log', {
+      method: 'POST', prefer: 'return=minimal',
+      body: [{ action: action, detail: detail || null, actor_email: state.user ? state.user.email : null }]
+    }).catch(function () {});
   }
 
   /* ------------------------------------------------------------------ */
@@ -485,23 +733,45 @@
 
     backup: function () {
       return '<div class="panel"><header><h2>Backups</h2>' +
-        '<p>Download a copy of the current text, or put back a copy you saved earlier.</p></header>' +
-        '<div class="row"><button class="addbtn" type="button" id="dlSite">Download the website file (this publishes it)</button>' +
-        '<p class="help">Upload this file to replace index.html on the server and every visitor sees the new words.</p></div>' +
-        '<div class="row"><button class="addbtn" type="button" id="dlBackup">Download a text backup (for safekeeping only)</button></div>' +
-        '<div class="row"><label for="restoreFile">Restore from a backup</label>' +
-        '<input class="in" id="restoreFile" type="file" accept=".json">' +
-        '<p class="help">This replaces everything currently on the site with the contents of the file.</p></div>' +
+        '<p>The website keeps a copy of every version in the database. Nothing needs to be downloaded or uploaded.</p></header>' +
+        '<div class="row"><button class="addbtn" type="button" id="dlBackup">Download a copy of the text (for your own records)</button>' +
+        '<p class="help">This is a plain file you can keep. To put a version back on the site, use Version history.</p></div>' +
+        '<div class="row"><button class="addbtn" type="button" id="goHistory">Open version history</button></div>' +
         '</div>';
     },
 
     account: function () {
-      return '<div class="panel"><header><h2>Password</h2>' +
-        '<p>Change the password used to open this portal.</p></header>' +
+      return '<div class="panel"><header><h2>My account</h2>' +
+        '<p>Signed in as ' + esc(state.user ? state.user.email : '') + '. Role: ' +
+        (state.role === 'admin' ? 'administrator' : 'editor') + '.</p></header>' +
         '<div class="row"><label for="pw1">New password</label><input class="in" id="pw1" type="password" autocomplete="new-password"></div>' +
         '<div class="row"><label for="pw2">Repeat it</label><input class="in" id="pw2" type="password" autocomplete="new-password"></div>' +
         '<div class="row"><button class="addbtn" type="button" id="savePw">Save the new password</button></div>' +
+        '<p class="help">Use at least eight characters. The new password takes effect immediately and is not written anywhere in this page.</p>' +
+        '<div class="row"><h3>Two-step verification</h3>' +
+        '<p class="help">Adds a six-digit code from an authenticator app. Once it is switched on, changing the website requires that code as well as the password.</p>' +
+        '<button class="addbtn" type="button" id="startMfa">Set up two-step verification</button>' +
+        '<div id="mfaSetup"></div></div>' +
         '</div>';
+    },
+
+    history: function () {
+      return '<div class="panel"><header><h2>Version history</h2>' +
+        '<p>Every save is kept. Put an earlier version back in the editor, or send one straight to the website.</p></header>' +
+        '<div id="historyList"><p class="help">Loading...</p></div></div>';
+    },
+
+    people: function () {
+      return '<div class="panel"><header><h2>People and access</h2>' +
+        '<p>Administrators can change everything and publish. Editors can prepare text, but cannot put it on the website.</p></header>' +
+        '<div id="peopleList"><p class="help">Loading...</p></div>' +
+        '<p class="help">To add somebody, create their account in the Supabase dashboard under Authentication, then add them here with the role you want them to have.</p></div>';
+    },
+
+    activity: function () {
+      return '<div class="panel"><header><h2>Change log</h2>' +
+        '<p>A record of who saved, published or changed access, and when.</p></header>' +
+        '<div id="activityList"><p class="help">Loading...</p></div></div>';
     },
 
     reset: function () {
@@ -731,23 +1001,8 @@
     /* backups */
     var dl = $('#dlBackup', host);
     if (dl) dl.addEventListener('click', downloadBackup);
-    var ds = $('#dlSite', host);
-    if (ds) ds.addEventListener('click', downloadSite);
-    var rf = $('#restoreFile', host);
-    if (rf) rf.addEventListener('change', function () {
-      var file = rf.files[0]; if (!file) return;
-      var fr = new FileReader();
-      fr.onload = function () {
-        try {
-          var data = JSON.parse(fr.result);
-          state.content = data;
-          syncListsFromArrays();
-          markDirty(); save(); render();
-          toast('Backup restored.');
-        } catch (e) { toast('That file could not be read.', true); }
-      };
-      fr.readAsText(file);
-    });
+    var gh = $('#goHistory', host);
+    if (gh) gh.addEventListener('click', function () { state.tab = 'history'; render(); loadHistory(); });
 
     /* password */
     var savePw = $('#savePw', host);
@@ -755,9 +1010,53 @@
       var a = $('#pw1').value, b = $('#pw2').value;
       if (a.length < 8) return toast('Use at least eight characters.', true);
       if (a !== b) return toast('The two passwords do not match.', true);
-      setPassword(a);
-      toast('Password changed.');
-      $('#pw1').value = ''; $('#pw2').value = '';
+      savePw.disabled = true;
+      api('/auth/v1/user', { method: 'PUT', body: { password: a } })
+        .then(function () {
+          toast('Password changed. It applies from the next sign-in.');
+          logAction('changed own password');
+          $('#pw1').value = ''; $('#pw2').value = '';
+        })
+        .catch(function (e) { toast('Could not change the password: ' + e.message, true); })
+        .then(function () { savePw.disabled = false; });
+    });
+
+    var startMfa = $('#startMfa', host);
+    if (startMfa) startMfa.addEventListener('click', function () {
+      startMfa.disabled = true;
+      api('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', friendly_name: 'Content Manager' } })
+        .then(function (f) {
+          state.mfaFactorId = f.id;
+          var secret = (f.totp && f.totp.secret) || '';
+          var uri = (f.totp && f.totp.uri) || '';
+          var box = $('#mfaSetup');
+          box.innerHTML =
+            '<div class="row"><h3>Step 1</h3>' +
+            '<p class="help">Open your authenticator app and add a new account with this key:</p>' +
+            '<code class="secret" id="mfaSecret">' + esc(secret.replace(/(.{4})/g, '$1 ')) + '</code>' +
+            '<p class="help">' + (uri ? 'Or open this link on the phone that has the app: <a href="' + esc(uri) + '">add to authenticator</a>.' : '') + '</p></div>' +
+            '<div class="row"><h3>Step 2</h3><label for="mfaConfirm">Enter the six-digit code the app shows</label>' +
+            '<input class="in" id="mfaConfirm" inputmode="numeric" maxlength="6" placeholder="000000">' +
+            '<button class="addbtn" type="button" id="mfaConfirmBtn">Turn on two-step verification</button></div>';
+          $('#mfaConfirmBtn').addEventListener('click', function () {
+            var code = $('#mfaConfirm').value.trim();
+            api('/auth/v1/factors/' + f.id + '/challenge', { method: 'POST', body: {} })
+              .then(function (c) {
+                return api('/auth/v1/factors/' + f.id + '/verify', { method: 'POST', body: { challenge_id: c.id, code: code } });
+              })
+              .then(function (res) {
+                if (res && res.access_token) writeSession(res);
+                toast('Two-step verification is on. You will be asked for a code at each sign-in.');
+                logAction('enabled two-step verification');
+                box.innerHTML = '<p class="help">Two-step verification is switched on for this account.</p>';
+              })
+              .catch(function (e) { toast('That code was not accepted: ' + e.message, true); });
+          });
+        })
+        .catch(function (e) {
+          toast('Could not start the setup: ' + e.message, true);
+          startMfa.disabled = false;
+        });
     });
 
     /* reset */
@@ -803,43 +1102,57 @@
     try { w.postMessage({ type: 'oa-content', content: state.content }, '*'); } catch (e) {}
   }
 
+  /* the portal never writes the website itself: every keystroke is a
+     draft saved to the database, and the public site only changes when
+     somebody presses Publish */
   function save() {
     syncLists();
     pushPreview();
-    writeLocal(state.content);   /* a local copy for the portal's own restore */
-    markSaved();
+    state.dirty = true;
+    markDirty();
     return true;
   }
 
-  /* publish: in preview mode this hands over a ready file */
   function publish() {
     syncLists();
     pushPreview();
-    writeLocal(state.content);
-    markSaved();
-    confirmBox('Publish these words?',
-      'The preview and this browser will show them immediately. To put them live for everyone, download the site file and upload it to replace index.html.',
-      'Download the site file').then(function (ok) { if (ok) downloadSite(); });
+
+    if (state.role !== 'admin') {
+      toast('Only an administrator can publish. Your work is saved as a draft.', true);
+      return;
+    }
+
+    var busy = $('#publishBtn');
+    busy.disabled = true;
+    busy.textContent = 'Publishing';
+
+    saveDraft('before publish').then(function (ok) {
+      if (!ok) throw new Error('the draft could not be saved');
+      return api('/rest/v1/site_content?state=eq.published', {
+        method: 'PATCH', prefer: 'return=representation',
+        body: { content: state.content }
+      });
+    }).then(function () {
+      state.published = clone(state.content);
+      state.publishedAt = new Date().toISOString();
+      logAction('published', 'site updated');
+      markPublished();
+      refreshPreviewLive();
+      toast('Published. The website is now showing these words.');
+      return loadHistory(true);
+    }).catch(function (e) {
+      toast('Could not publish: ' + e.message, true);
+    }).then(function () {
+      busy.disabled = false;
+      busy.textContent = 'Publish';
+    });
   }
 
-  /* bake the current content into the page itself and hand over a file
-     that can be uploaded anywhere. This is how the site goes live for
-     every visitor without a database. */
-  function downloadSite() {
-    syncLists();
-    fetch('../atelier.html').then(function (r) { return r.text(); }).then(function (html) {
-      var marker = 'window.OA_BOOTSTRAP = null;';
-      if (html.indexOf(marker) === -1) { toast('The page template could not be found.', true); return; }
-      var json = JSON.stringify(state.content).replace(/</g, '\\u003c');
-      var baked = html.replace(marker, 'window.OA_BOOTSTRAP = ' + json + ';');
-      var blob = new Blob([baked], { type: 'text/html' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-      toast('Site file downloaded. Upload it to replace index.html.');
-    }).catch(function () { toast('Could not read the page template.', true); });
+  /* reload the public page so the person publishing sees exactly what a
+     visitor sees, including anything the database changed */
+  function refreshPreviewLive() {
+    var f = $('#preview');
+    if (f) { f.src = f.src.split('#')[0]; }
   }
 
   function downloadBackup() {
@@ -859,32 +1172,61 @@
   function showApp() {
     $('#signin').style.display = 'none';
     $('#app').classList.add('on');
+    var w = $('#whoAmI');
+    if (w) w.textContent = (state.name || '') + ' \u00b7 ' + (state.role === 'admin' ? 'Administrator' : 'Editor');
+    if (state.role !== 'admin') {
+      var pb = $('#publishBtn');
+      if (pb) { pb.textContent = 'Ask to publish'; pb.classList.remove('primary'); }
+    }
     render();
   }
 
   function boot() {
-    /* defaults come from the site's own data file */
-    if (!window.OA_DEFAULTS && window.parent) {
-      /* when embedded, ask the site for its defaults */
-    }
-    state.content = loadContent();
+    state.content = clone(window.OA_DEFAULTS || {});
     syncListsFromArrays();
 
-    /* the website is the source of truth: ask it what it is showing */
-    window.addEventListener('message', function (e) {
-      if (!e.data || e.data.type !== 'oa-content-current' || !e.data.content) return;
-      if (state.dirty) return;              /* never overwrite unsaved edits */
-      state.content = e.data.content;
-      syncListsFromArrays();
-      render();
-      markSaved();
-    });
     var f = $('#preview');
     if (f) f.addEventListener('load', function () {
-      try { frameWin().postMessage({ type: 'oa-request' }, '*'); } catch (err) {}
+      /* the editor owns the draft: paint it into the frame on every load,
+         so the preview shows saved work and unsaved work alike. It is sent
+         twice because the frame may still be settling when the load event
+         fires on a slow connection. */
+      if (!state.authed || !state.content) return;
+      pushPreview();
+      setTimeout(pushPreview, 350);
     });
 
-    if (hasSession()) { state.authed = true; showApp(); }
+    /* resume an earlier session if the token is still good */
+    if (readSession()) {
+      api('/auth/v1/user').then(function (u) {
+        state.user = { id: u.id, email: u.email };
+        state.factors = u.factors || [];
+        state.aal = u.aal || 'aal1';
+        return loadStaff().then(function () {
+          var verified = state.factors.filter(function (x) {
+            return x.status === 'verified' && x.factor_type === 'totp';
+          });
+          if (!verified.length) return enterApp();
+          state.mfaFactorId = verified[0].id;
+          if (state.aal === 'aal2') return enterApp();
+          /* the password was accepted but the second step was not done */
+          $('#signin').style.display = '';
+          $('#mfaStep').style.display = 'block';
+          $('#signinBtn').style.display = 'none';
+          var e = $('#signinError');
+          e.textContent = 'Enter the six-digit code from your authenticator app to continue.';
+          e.classList.add('show');
+        });
+      }).catch(function () {
+        endSession();
+      });
+    } else {
+      api('/rest/v1/site_content?select=state&state=eq.published')
+        .then(function () { $('#signinHint').textContent = 'Access is limited to staff accounts. Forgotten passwords are reset by an administrator.'; })
+        .catch(function () {
+          $('#signinHint').textContent = 'The content service could not be reached. Check the connection and reload this page.';
+        });
+    }
 
     $('#signinForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -892,71 +1234,179 @@
       var pw = $('#password').value;
       var err = $('#signinError');
       err.classList.remove('show');
-
       if (!email) { err.textContent = 'Enter your email address.'; err.classList.add('show'); return; }
+      if (!pw) { err.textContent = 'Enter your password.'; err.classList.add('show'); return; }
+      var btn = $('#signinBtn');
+      btn.disabled = true; btn.textContent = 'Signing in';
+      signIn(email, pw, err).then(function () {
+        btn.disabled = false; btn.textContent = 'Sign in';
+      });
+    });
 
-      if (SUPABASE) {
-        /* real account check happens here once the backend is connected */
-        signInSupabase(email, pw, err);
-        return;
-      }
-      if (pwdHash(pw) !== currentPasswordHash()) {
-        err.textContent = 'That password is not correct.';
-        err.classList.add('show');
-        return;
-      }
-      startSession(email);
-      state.authed = true;
-      showApp();
-      toast('Signed in.');
+    var mb = $('#mfaBtn');
+    if (mb) mb.addEventListener('click', function () {
+      verifyMfa($('#mfaCode').value.trim(), $('#signinError'));
     });
 
     $$('#sideNav button[data-tab]').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (b.dataset.tab === 'reset') { state.tab = 'reset'; render(); return; }
         state.tab = b.dataset.tab;
         render();
+        if (state.tab === 'history') loadHistory();
+        if (state.tab === 'people') loadPeople();
+        if (state.tab === 'activity') loadActivity();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    $('#publishBtn').addEventListener('click', publish);
+    $('#publishBtn').addEventListener('click', function () {
+      if (state.role !== 'admin') {
+        toast('Only an administrator can publish. Your work is saved as a draft and an administrator can publish it.', true);
+        return;
+      }
+      confirmBox('Publish these words?',
+        'The public website will show this version as soon as you confirm. A copy of the previous version is kept in the version history.',
+        'Publish now').then(function (ok) { if (ok) publish(); });
+    });
+
     $('#previewBtn').addEventListener('click', function () {
-      save();
-      var f = $('#preview');
-      f.src = f.src;
+      pushPreview();
       toast('Preview refreshed.');
     });
+
     $('#signoutBtn').addEventListener('click', function () {
+      clearTimeout(state.saveTimer);
+      if (state.dirty) saveDraft('on sign out');
       endSession();
-      location.reload();
+      setTimeout(function () { location.reload(); }, 250);
     });
 
     window.addEventListener('beforeunload', function (e) {
       if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
     });
+
+    /* save immediately when the tab is hidden, so nothing is ever lost */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && state.dirty) { clearTimeout(state.saveTimer); saveDraft('tab hidden'); }
+    });
   }
 
-  function signInSupabase(email, pw, errEl) {
-    fetch(SUPABASE.url + '/auth/v1/token?grant_type=password', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: SUPABASE.anonKey },
-      body: JSON.stringify({ email: email, password: pw })
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (!res.ok) {
-          errEl.textContent = 'Those details were not accepted.';
-          errEl.classList.add('show');
-          return;
-        }
-        startSession(email);
-        state.authed = true;
-        showApp();
+  /* ------------------------------------------------------------------ */
+  /* version history / people / change log                               */
+  /* ------------------------------------------------------------------ */
+  var historyCache = [];
+  function loadHistory() {
+    return api('/rest/v1/site_content_history?select=id,state,saved_at,saved_by,note&order=saved_at.desc&limit=40')
+      .then(function (rows) {
+        historyCache = rows || [];
+        var host = $('#historyList');
+        if (!host) return;
+        if (!historyCache.length) { host.innerHTML = '<p class="help">No saved versions yet.</p>'; return; }
+        host.innerHTML = historyCache.map(function (r) {
+          var when = new Date(r.saved_at).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+          var label = r.state === 'published' ? 'Published version' : 'Draft saved';
+          return '<div class="hist-row">' +
+            '<div><strong>' + esc(label) + '</strong><span class="muted">' + esc(when) + '</span></div>' +
+            '<div class="hist-actions">' +
+              (state.role === 'admin'
+                ? '<button class="addbtn small" type="button" data-restore="' + r.id + '">Put back in editor</button>' +
+                  '<button class="addbtn small primary" type="button" data-republish="' + r.id + '">Publish this version</button>'
+                : '') +
+            '</div></div>';
+        }).join('');
+
+        $$('[data-restore]', host).forEach(function (b) {
+          b.addEventListener('click', function () {
+            api('/rest/v1/rpc/restore_version', { method: 'POST', body: { p_history_id: Number(b.dataset.restore) } })
+              .then(function (content) {
+                state.content = deepMerge(clone(window.OA_DEFAULTS || {}), content);
+                syncListsFromArrays();
+                render(); pushPreview(); markSaved();
+                toast('That version is back in the editor. Press Publish to make it live.');
+                logAction('restored version', 'history id ' + b.dataset.restore);
+              })
+              .catch(function (e) { toast('Could not restore: ' + e.message, true); });
+          });
+        });
+        $$('[data-republish]', host).forEach(function (b) {
+          b.addEventListener('click', function () {
+            confirmBox('Publish this version?', 'The version saved at that time will go live immediately.', 'Publish it').then(function (ok) {
+              if (!ok) return;
+              api('/rest/v1/rpc/publish_version', { method: 'POST', body: { p_history_id: Number(b.dataset.republish) } })
+                .then(function (content) {
+                  state.content = deepMerge(clone(window.OA_DEFAULTS || {}), content);
+                  state.published = clone(state.content);
+                  syncListsFromArrays(); render(); refreshPreviewLive();
+                  markSaved();
+                  toast('That version is now live.');
+                  logAction('published old version', 'history id ' + b.dataset.republish);
+                })
+                .catch(function (e) { toast('Could not publish: ' + e.message, true); });
+            });
+          });
+        });
       })
-      .catch(function () {
-        errEl.textContent = 'Could not reach the server. Check the connection.';
-        errEl.classList.add('show');
+      .catch(function (e) {
+        var host = $('#historyList');
+        if (host) host.innerHTML = '<p class="help">Could not load the history: ' + esc(e.message) + '</p>';
       });
+  }
+
+  function loadPeople() {
+    var host = $('#peopleList');
+    if (!host) return;
+    if (state.role !== 'admin') { host.innerHTML = '<p class="help">Only an administrator can see this page.</p>'; return; }
+    api('/rest/v1/staff?select=user_id,email,full_name,role,is_active,created_at&order=created_at')
+      .then(function (rows) {
+        host.innerHTML = (rows || []).map(function (r) {
+          var me = state.user && r.user_id === state.user.id;
+          return '<div class="hist-row"><div><strong>' + esc(r.full_name || r.email) + '</strong>' +
+            '<span class="muted">' + esc(r.email) + (me ? ' (you)' : '') + '</span></div>' +
+            '<div class="hist-actions">' +
+            '<select data-role="' + r.user_id + '"' + (me ? ' disabled' : '') + '>' +
+              '<option value="editor"' + (r.role === 'editor' ? ' selected' : '') + '>Editor</option>' +
+              '<option value="admin"' + (r.role === 'admin' ? ' selected' : '') + '>Administrator</option>' +
+            '</select>' +
+            (me ? '' : '<button class="addbtn small" type="button" data-toggle="' + r.user_id + '" data-active="' + r.is_active + '">' +
+              (r.is_active ? 'Suspend access' : 'Restore access') + '</button>') +
+            '</div></div>';
+        }).join('');
+        $$('[data-role]', host).forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            api('/rest/v1/staff?user_id=eq.' + sel.dataset.role, { method: 'PATCH', prefer: 'return=minimal', body: { role: sel.value } })
+              .then(function () { toast('Role updated.'); logAction('changed role', sel.dataset.role + ' -> ' + sel.value); })
+              .catch(function (e) { toast('Could not change the role: ' + e.message, true); });
+          });
+        });
+        $$('[data-toggle]', host).forEach(function (b) {
+          b.addEventListener('click', function () {
+            var next = b.dataset.active !== 'true';
+            api('/rest/v1/staff?user_id=eq.' + b.dataset.toggle, { method: 'PATCH', prefer: 'return=minimal', body: { is_active: next } })
+              .then(function () { loadPeople(); toast(next ? 'Access restored.' : 'Access suspended.'); })
+              .catch(function (e) { toast('Could not update: ' + e.message, true); });
+          });
+        });
+      })
+      .catch(function (e) {
+        host.innerHTML = '<p class="help">Could not load the list: ' + esc(e.message) + '</p>';
+      });
+  }
+
+  function loadActivity() {
+    var host = $('#activityList');
+    if (!host) return;
+    if (state.role !== 'admin') { host.innerHTML = '<p class="help">Only an administrator can see this page.</p>'; return; }
+    api('/rest/v1/audit_log?select=at,actor_email,action,detail&order=at.desc&limit=60')
+      .then(function (rows) {
+        if (!rows || !rows.length) { host.innerHTML = '<p class="help">Nothing recorded yet.</p>'; return; }
+        host.innerHTML = rows.map(function (r) {
+          var when = new Date(r.at).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+          return '<div class="hist-row"><div><strong>' + esc(r.actor_email || 'unknown') + '</strong>' +
+            '<span class="muted">' + esc(r.action) + (r.detail ? ' \u00b7 ' + esc(r.detail) : '') + '</span></div>' +
+            '<div class="hist-actions muted">' + esc(when) + '</div></div>';
+        }).join('');
+      })
+      .catch(function (e) { host.innerHTML = '<p class="help">Could not load the log: ' + esc(e.message) + '</p>'; });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

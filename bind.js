@@ -500,6 +500,9 @@
   window.addEventListener('message', function (e) {
     if (!e.data || e.data.type !== 'oa-content') return;
     DRAFT = e.data.content;
+    /* this window is being edited: the published copy must never paint
+       over unsaved work */
+    window.OA_EDIT_MODE = true;
     try { fill(); } catch (err) {}
   });
 

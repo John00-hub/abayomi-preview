@@ -335,6 +335,32 @@
     position:absolute;width:1px;height:1px;padding:0;margin:-1px;
     overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
   }
+
+  /* status of the live site versus the draft */
+  .publish-state{font-size:.72rem;letter-spacing:.01em;padding:.28rem .5rem;border-radius:999px;white-space:nowrap}
+  .publish-state.is-live{color:#1c6b3f;background:rgba(28,107,63,.12)}
+  .publish-state.is-behind{color:#8a5a12;background:rgba(138,90,18,.14)}
+  .side button .ico{display:none}
+  .side svg{width:15px;height:15px;flex:0 0 15px;opacity:.55}
+
+  /* people, history and change log rows */
+  .hist-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;
+    padding:.7rem .85rem;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:.5rem}
+  .hist-row>div:first-child{min-width:0;flex:1 1 auto}
+  .hist-row strong{display:block;font-size:.86rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hist-row .muted,.hist-row .hist-actions.muted{color:var(--muted-2);font-size:.76rem}
+  .hist-actions{display:flex;gap:.4rem;align-items:center;flex-wrap:nowrap;justify-content:flex-end;flex:0 0 auto}
+  .hist-actions .addbtn{white-space:nowrap}
+  @media(max-width:720px){
+    .hist-row{flex-wrap:wrap}
+    .hist-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  }
+  .addbtn.small{padding:.34rem .6rem;font-size:.74rem}
+  code.secret{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.95rem;letter-spacing:.14em;
+    padding:.7rem .8rem;border:1px dashed var(--line);border-radius:8px;background:var(--bg);word-break:break-all}
+  .hist-actions select{padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:.78rem}
+  .who{font-size:.72rem;color:var(--muted-2);white-space:nowrap;padding-left:.4rem}
+  @media(max-width:640px){.who{display:none}}
 </style>
 </head>
 <body>
@@ -358,8 +384,17 @@
     <button class="btn" type="submit" id="signinBtn">Sign in</button>
     <div class="error" id="signinError" role="alert"></div>
 
+    <!-- second step: only shown when two-step verification is switched on -->
+    <div id="mfaStep" style="display:none">
+      <div class="field">
+        <label for="mfaCode">Six-digit code</label>
+        <input id="mfaCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      </div>
+      <button class="btn" type="button" id="mfaBtn">Verify and continue</button>
+    </div>
+
     <div class="hint" id="signinHint">
-      Protected area. If you have forgotten the password, ask the firm's web administrator to reset it.
+      Access is limited to staff accounts created by the firm's administrator. Forgotten passwords are reset from the account settings.
     </div>
   </form>
 </div>
@@ -370,9 +405,11 @@
     <div class="topbar-in">
       <div class="mark">Content Manager <span class="pref">/ O. Abayomi &amp; Associates</span></div>
       <div class="spacer"></div>
+      <span class="publish-state is-live" id="publishState">Loading</span>
       <div class="status" id="statusBadge"><i></i><span class="full" id="statusText">Saved</span></div>
       <button class="top-btn" id="previewBtn" type="button">Preview</button>
       <button class="top-btn primary" id="publishBtn" type="button">Publish</button>
+      <span class="who" id="whoAmI"></span>
       <button class="top-btn" id="signoutBtn" type="button">Sign out</button>
     </div>
   </header>
@@ -381,23 +418,26 @@
     <!-- sidebar -->
     <nav class="side" id="sideNav" aria-label="Sections">
       <h2>Pages and text</h2>
-      <button data-tab="brand" class="active"><span class="ico">&#9633;</span> Brand and menu</button>
-      <button data-tab="hero"><span class="ico">&#9633;</span> Opening screen</button>
-      <button data-tab="firm"><span class="ico">&#9633;</span> About the firm</button>
-      <button data-tab="practice"><span class="ico">&#9633;</span> Services</button>
-      <button data-tab="why"><span class="ico">&#9633;</span> Why work with us</button>
-      <button data-tab="statement"><span class="ico">&#9633;</span> Our approach</button>
-      <button data-tab="dispute"><span class="ico">&#9633;</span> Disputes</button>
-      <button data-tab="team"><span class="ico">&#9633;</span> Lawyers</button>
-      <button data-tab="location"><span class="ico">&#9633;</span> Office and hours</button>
-      <button data-tab="contact"><span class="ico">&#9633;</span> Contact and form</button>
-      <button data-tab="footer"><span class="ico">&#9633;</span> Footer</button>
-      <button data-tab="seo"><span class="ico">&#9633;</span> Search and sharing</button>
+      <button data-tab="brand" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/></svg> Brand and menu</button>
+      <button data-tab="hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></svg> Opening screen</button>
+      <button data-tab="firm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg> About the firm</button>
+      <button data-tab="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h9l4 4v12H5z"/><path d="M14 4v4h4M8 13h7M8 16h5"/></svg> Services</button>
+      <button data-tab="why"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg> Why work with us</button>
+      <button data-tab="statement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Our approach</button>
+      <button data-tab="dispute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h7v12H4zM13 6h7v12h-7"/><path d="M7.5 15V9M16.5 15V9"/></svg> Disputes</button>
+      <button data-tab="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="2.6"/><circle cx="16.5" cy="10.5" r="2.1"/><path d="M4 19a5 5 0 0 1 10 0M14.5 19a4 4 0 0 1 5.5-3.7"/></svg> Lawyers</button>
+      <button data-tab="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0C5.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg> Office and hours</button>
+      <button data-tab="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> Contact and form</button>
+      <button data-tab="footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18"/></svg> Footer</button>
+      <button data-tab="seo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Search and sharing</button>
       <div class="sep"></div>
       <h2>Site</h2>
-      <button data-tab="backup"><span class="ico">&#8681;</span> Backups</button>
-      <button data-tab="account"><span class="ico">&#9881;</span> Password</button>
-      <button data-tab="reset" class="danger"><span class="ico">&#8635;</span> Restore starting text</button>
+      <button data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 2"/></svg> Version history</button>
+      <button data-tab="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg> People and access</button>
+      <button data-tab="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-5 4 3 5-6 4 4"/><path d="M3 21h18"/></svg> Change log</button>
+      <button data-tab="backup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 20h16"/></svg> Backups</button>
+      <button data-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 0 0-1.7-1L14.6 3h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.3-1-2 3.4L6 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.3 1 2-3.4-2-1.5c.06-.33.1-.66.1-1z"/></svg> My account</button>
+      <button data-tab="reset" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 1 1 8 8"/><path d="M4 8v4h4"/></svg> Restore starting text</button>
     </nav>
 
     <!-- editor column -->
@@ -429,6 +469,7 @@
 </div>
 
 <script src="theme.js"></script>
+<script src="oa-config.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

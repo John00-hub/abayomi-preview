@@ -357,5 +357,8 @@
 
   window.OA_DEFAULTS = clone(DEFAULTS);
   window.OA = API;
+  /* a page that carries its own copy (a published page) always wins over
+     leftover browser storage. Local storage is only a convenience for the
+     editing preview. */
   window.OA_CONTENT = (window.OA_BOOTSTRAP || API.load());
 })();
