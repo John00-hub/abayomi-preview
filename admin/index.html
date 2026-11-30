@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Content Manager | O. Abayomi &amp; Associates</title>
+<style>
+  :root{
+    --ink:#14131A;
+    --ink-2:#1E1C24;
+    --paper:#FAF8F3;
+    --panel:#FFFFFF;
+    --line:#E4DFD5;
+    --line-2:#EFEBE3;
+    --wine:#6E1F2B;
+    --wine-hi:#8A2A38;
+    --gold:#B99B62;
+    --muted:#6E6A62;
+    --muted-2:#96918A;
+    --ok:#2F6B4F;
+    --warn:#8A5A1E;
+    --danger:#A33B2E;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --serif:Georgia,'Times New Roman',serif;
+    --r:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--wine);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+
+  /* ============ SIGN IN ============ */
+  .signin{
+    min-height:100vh;display:grid;place-items:center;padding:24px;
+    background:
+      radial-gradient(80% 60% at 50% -10%, rgba(110,31,43,.10), transparent 70%),
+      var(--paper);
+  }
+  .signin-card{
+    width:100%;max-width:420px;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;
+    padding:38px 32px 30px;
+    box-shadow:0 24px 60px -32px rgba(20,19,26,.30);
+  }
+  .crest{
+    width:52px;height:52px;border-radius:50%;
+    border:1px solid var(--gold);
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:17px;letter-spacing:.08em;
+    color:var(--wine);margin:0 auto 20px;
+  }
+  .signin h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:1.6rem;line-height:1.2;
+    text-align:center;margin:0 0 6px;
+  }
+  .signin p.sub{
+    text-align:center;color:var(--muted);font-size:.85rem;
+    margin:0 0 28px;
+  }
+  .field{margin-bottom:16px}
+  .field label{
+    display:block;font-size:.68rem;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:7px;
+  }
+  .field input{
+    width:100%;padding:12px 14px;
+    border:1px solid var(--line);border-radius:var(--r);
+    background:#FDFCFA;font-family:inherit;font-size:.95rem;
+    color:var(--ink);transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus{
+    outline:none;border-color:var(--wine);
+    box-shadow:0 0 0 3px rgba(110,31,43,.10);
+  }
+  .btn{
+    width:100%;padding:13px 18px;border-radius:var(--r);
+    background:var(--wine);color:#FBF7F0;border:1px solid var(--wine);
+    font-weight:600;letter-spacing:.03em;
+    transition:background .2s;
+  }
+  .btn:hover{background:var(--wine-hi)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{background:#F6F3EC;border-color:var(--muted-2)}
+  .signin .error{
+    display:none;margin-top:14px;padding:10px 12px;
+    border-radius:8px;background:#FBEDEB;color:var(--danger);
+    font-size:.82rem;border:1px solid #F0D3CE;
+  }
+  .signin .error.show{display:block}
+  .signin .hint{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--line-2);
+    font-size:.74rem;color:var(--muted-2);text-align:center;line-height:1.6;
+  }
+
+  /* ============ APP SHELL ============ */
+  .app{display:none}
+  .app.on{display:block}
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(250,248,243,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1240px;margin:0 auto;padding:0 20px;
+    height:62px;display:flex;align-items:center;gap:16px;
+  }
+  .topbar .mark{
+    font-family:var(--serif);font-size:1rem;letter-spacing:.02em;
+    color:var(--ink);white-space:nowrap;
+  }
+  .topbar .mark span{color:var(--muted-2)}
+  .topbar .spacer{flex:1}
+  .status{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:.72rem;font-weight:600;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ok);
+  }
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:block}
+  .status.dirty{color:var(--warn)}
+  .status.dirty i{background:var(--warn)}
+  .top-btn{
+    padding:9px 15px;border:1px solid var(--line);border-radius:8px;
+    background:var(--panel);color:var(--ink);font-size:.84rem;font-weight:500;
+    white-space:nowrap;
+  }
+  .top-btn:hover{border-color:var(--muted-2)}
+  .top-btn.primary{background:var(--wine);border-color:var(--wine);color:#FBF7F0}
+  .top-btn.primary:hover{background:var(--wine-hi)}
+  .top-btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .shell{
+    max-width:1240px;margin:0 auto;padding:22px 20px 90px;
+    display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;
+    align-items:start;
+  }
+
+  /* ---- sidebar ---- */
+  .side{
+    position:sticky;top:86px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:10px;overflow:hidden;
+  }
+  .side h2{
+    font-size:.62rem;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted-2);
+    margin:10px 10px 8px;
+  }
+  .side button{
+    display:flex;align-items:center;gap:11px;width:100%;
+    text-align:left;padding:10px 11px;border:0;border-radius:9px;
+    background:transparent;color:var(--ink);font-size:.88rem;
+    line-height:1.3;transition:background .15s, color .15s;
+  }
+  .side button:hover{background:#F6F3EC}
+  .side button.active{background:#F1EBDF;color:var(--wine);font-weight:600}
+  .side button .ico{
+    width:22px;flex:none;text-align:center;color:var(--muted-2);font-size:.9rem;
+  }
+  .side button.active .ico{color:var(--wine)}
+  .side .sep{height:1px;background:var(--line-2);margin:9px 10px}
+  .side button.danger{color:var(--danger)}
+  .side button.danger .ico{color:var(--danger)}
+
+  /* ---- editor ---- */
+  .editor{min-width:0}
+  .panel{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:26px 26px 30px;margin-bottom:18px;
+  }
+  .panel > header{margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line-2)}
+  .panel h2{
+    font-family:var(--serif);font-weight:400;font-size:1.35rem;
+    margin:0 0 5px;letter-spacing:-.01em;
+  }
+  .panel header p{
+    margin:0;color:var(--muted);font-size:.84rem;max-width:60ch;
+  }
+  .row{margin-bottom:20px}
+  .row:last-child{margin-bottom:0}
+  .row > label{
+    display:block;font-size:.7rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:7px;
+  }
+  .row .help{font-size:.76rem;color:var(--muted-2);margin:6px 0 0}
+  .in,.ta{
+    width:100%;padding:11px 13px;
+    border:1px solid var(--line);border-radius:9px;
+    background:#FDFCFA;font-family:inherit;font-size:.93rem;
+    color:var(--ink);line-height:1.5;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .ta{resize:vertical;min-height:84px}
+  .in:focus,.ta:focus{
+    outline:none;border-color:var(--wine);
+    box-shadow:0 0 0 3px rgba(110,31,43,.09);
+  }
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}}
+
+  /* ---- card list (services, reasons, team...) ---- */
+  .item{
+    border:1px solid var(--line);border-radius:11px;
+    padding:16px 16px 6px;margin-bottom:14px;background:#FDFCFA;
+  }
+  .item-head{
+    display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  }
+  .item-head .n{
+    width:24px;height:24px;border-radius:50%;flex:none;
+    background:#F1EBDF;color:var(--wine);
+    font-size:.7rem;font-weight:700;display:grid;place-items:center;
+  }
+  .item-head strong{font-size:.85rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item-head .mini{
+    padding:5px 9px;border:1px solid var(--line);border-radius:6px;
+    background:var(--panel);font-size:.72rem;color:var(--muted);
+  }
+  .item-head .mini:hover{border-color:var(--muted-2);color:var(--ink)}
+  .item-head .mini.del:hover{border-color:var(--danger);color:var(--danger)}
+  .addbtn{
+    width:100%;padding:11px;border:1px dashed var(--line);
+    background:transparent;border-radius:9px;color:var(--muted);
+    font-size:.85rem;font-weight:500;
+  }
+  .addbtn:hover{border-color:var(--wine);color:var(--wine);background:#FDFAF6}
+
+  /* ---- chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 8px 6px 12px;border-radius:99px;
+    background:#F1EBDF;color:var(--ink);font-size:.8rem;
+  }
+  .chip button{border:0;background:transparent;color:var(--muted);padding:0 2px;font-size:1rem;line-height:1}
+  .chip button:hover{color:var(--danger)}
+  .chip-add{display:flex;gap:8px;margin-top:10px}
+  .chip-add input{flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.86rem}
+
+  /* ---- preview ---- */
+  .preview-wrap{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:12px;margin-bottom:18px;
+  }
+  .preview-bar{
+    display:flex;align-items:center;gap:10px;margin-bottom:10px;
+    font-size:.72rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted-2);
+  }
+  .preview-bar .dots{display:flex;gap:5px}
+  .preview-bar .dots span{width:8px;height:8px;border-radius:50%;background:#DDD7CB}
+  .preview-bar .live{margin-left:auto;color:var(--ok);text-transform:none;letter-spacing:0;font-weight:500}
+  .preview-wrap iframe{
+    width:100%;height:520px;border:1px solid var(--line-2);
+    border-radius:8px;background:#0B0A0C;display:block;
+  }
+  @media (max-width:900px){.preview-wrap iframe{height:420px}}
+
+  /* ---- toast ---- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:var(--ink);color:#F7F3EA;padding:12px 20px;border-radius:10px;
+    font-size:.86rem;opacity:0;pointer-events:none;
+    transition:opacity .25s, transform .25s;z-index:90;
+    box-shadow:0 16px 40px -16px rgba(0,0,0,.5);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:var(--danger)}
+
+  /* ---- modal ---- */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:rgba(20,19,26,.42);padding:24px;
+    place-items:center;
+  }
+  .modal.on{display:grid}
+  .modal-card{
+    background:var(--panel);border-radius:14px;max-width:460px;width:100%;
+    padding:28px;border:1px solid var(--line);
+  }
+  .modal-card h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;margin:0 0 10px}
+  .modal-card p{color:var(--muted);font-size:.88rem;margin:0 0 22px}
+  .modal-actions{display:flex;gap:10px}
+  .modal-actions .btn,.modal-actions .btn-ghost{flex:1}
+
+  /* ---- mobile ---- */
+  .mobile-tabs{display:none}
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr;padding:16px 14px 96px}
+    .side{
+      position:static;
+      display:flex;gap:8px;overflow-x:auto;padding:8px;
+      border-radius:12px;scrollbar-width:none;
+    }
+    .side::-webkit-scrollbar{display:none}
+    .side h2,.side .sep{display:none}
+    .side button{
+      width:auto;white-space:nowrap;flex:none;
+      border:1px solid var(--line);border-radius:99px;
+      padding:8px 14px;font-size:.82rem;
+    }
+    .side button.active{background:var(--wine);color:#FBF7F0;border-color:var(--wine)}
+    .side button.active .ico{color:#FBF7F0}
+    .side button .ico{display:none}
+    .topbar-in{
+      padding:8px 12px;gap:8px;height:auto;min-height:56px;flex-wrap:wrap;
+    }
+    .topbar .mark{font-size:.82rem;flex:1 1 100%;order:1}
+    .topbar .spacer{display:none}
+    .status{order:2;flex:1}
+    .status span.full{display:inline}
+    #signoutBtn{order:3}
+    .top-btn{padding:8px 11px;font-size:.76rem}
+    #previewBtn{display:none}
+    .panel{padding:20px 16px 24px;border-radius:12px}
+    .preview-wrap iframe{height:380px}
+  }
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SIGN IN ================= -->
+<div class="signin" id="signin">
+  <form class="signin-card" id="signinForm" autocomplete="on">
+    <div class="crest">OA</div>
+    <h1>Content Manager</h1>
+    <p class="sub">O. Abayomi &amp; Associates</p>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" required autocomplete="username" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Your password">
+    </div>
+
+    <button class="btn" type="submit" id="signinBtn">Sign in</button>
+    <div class="error" id="signinError" role="alert"></div>
+
+    <div class="hint" id="signinHint">
+      Protected area. If you have forgotten the password, ask the firm's web administrator to reset it.
+    </div>
+  </form>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="mark">Content Manager <span class="pref">/ O. Abayomi &amp; Associates</span></div>
+      <div class="spacer"></div>
+      <div class="status" id="statusBadge"><i></i><span class="full" id="statusText">Saved</span></div>
+      <button class="top-btn" id="previewBtn" type="button">Preview</button>
+      <button class="top-btn primary" id="publishBtn" type="button">Publish</button>
+      <button class="top-btn" id="signoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- sidebar -->
+    <nav class="side" id="sideNav" aria-label="Sections">
+      <h2>Pages and text</h2>
+      <button data-tab="brand" class="active"><span class="ico">&#9633;</span> Brand and menu</button>
+      <button data-tab="hero"><span class="ico">&#9633;</span> Opening screen</button>
+      <button data-tab="firm"><span class="ico">&#9633;</span> About the firm</button>
+      <button data-tab="practice"><span class="ico">&#9633;</span> Services</button>
+      <button data-tab="why"><span class="ico">&#9633;</span> Why work with us</button>
+      <button data-tab="statement"><span class="ico">&#9633;</span> Our approach</button>
+      <button data-tab="dispute"><span class="ico">&#9633;</span> Disputes</button>
+      <button data-tab="team"><span class="ico">&#9633;</span> Lawyers</button>
+      <button data-tab="location"><span class="ico">&#9633;</span> Office and hours</button>
+      <button data-tab="contact"><span class="ico">&#9633;</span> Contact and form</button>
+      <button data-tab="footer"><span class="ico">&#9633;</span> Footer</button>
+      <button data-tab="seo"><span class="ico">&#9633;</span> Search and sharing</button>
+      <div class="sep"></div>
+      <h2>Site</h2>
+      <button data-tab="backup"><span class="ico">&#8681;</span> Backups</button>
+      <button data-tab="account"><span class="ico">&#9881;</span> Password</button>
+      <button data-tab="reset" class="danger"><span class="ico">&#8635;</span> Restore starting text</button>
+    </nav>
+
+    <!-- editor column -->
+    <main class="editor">
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span class="dots"><span></span><span></span><span></span></span>
+          Live preview
+          <span class="live" id="savedAt">All changes saved</span>
+        </div>
+        <iframe id="preview" title="Website preview" src="../atelier.html"></iframe>
+      </div>
+      <div id="panelHost"></div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3 id="modalTitle">Are you sure?</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancel" type="button">Cancel</button>
+      <button class="btn" id="modalOk" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="theme.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
