@@ -384,24 +384,6 @@
     .nav-hamburger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 
     /* theme switch: typographic, no pill chrome */
-    .theme-seg{
-      display:flex;align-items:center;gap:2px;
-      padding:0;margin-left:4px;border:0;background:none;
-      position:relative;
-    }
-    .seg-knob{display:none}
-    .seg-btn{
-      display:inline-flex;align-items:center;
-      padding:8px 9px;
-      font-size:9px;font-weight:600;letter-spacing:.16em;
-      color:rgba(237,231,219,.58);
-      border-bottom:1px solid transparent;
-      transition:color .35s, border-color .35s;
-    }
-    .seg-btn i{display:none}
-    .seg-btn.on{color:#C3A874;border-bottom-color:#C3A874}
-    html[data-theme="light"] .site-nav.scrolled .seg-btn{color:rgba(23,20,24,.56)}
-    html[data-theme="light"] .site-nav.scrolled .seg-btn.on{color:var(--wine);border-bottom-color:var(--wine)}
     html[data-theme="light"] .site-nav.scrolled .nav-hamburger span{background:#171418}
 
     @media (max-width:1120px){
@@ -415,10 +397,6 @@
       .nav-crest{width:30px;height:30px}
       .nav-logo-main{font-size:9px;letter-spacing:.13em;white-space:nowrap}
       .nav-logo-sub{font-size:6.5px;letter-spacing:.28em}
-      .theme-seg{margin-left:0;flex:none}
-      .seg-btn{padding:9px 7px}
-      .seg-btn span{display:none}
-      .seg-btn i{display:inline;font-size:11px}
       .nav-hamburger{width:40px;height:40px}
     }
 
@@ -1397,7 +1375,6 @@
     .see-more{ min-height:44px !important; display:inline-flex !important; align-items:center; }
     .statement-link{ min-height:44px !important; }
     .mm-close{ min-height:44px !important; padding:12px 14px !important; }
-    .seg-btn{ min-height:44px !important; min-width:44px !important; }
     .nav-logo{ min-height:44px !important; }
     .footer-col li a{ display:inline-flex; align-items:center; min-height:44px; }
     .mobile-menu-links a{ padding-block:10px !important; }
@@ -1542,19 +1519,12 @@
     .nav-hamburger{min-height:44px !important;min-width:44px !important}
 </style>
 <script>
-/* set the theme before the first paint so there is no dark->light flash */
+/* set the theme before the first paint, straight from the device, so there is no flash */
 (function(){
   try{
-    var isPhone = window.matchMedia && window.matchMedia('(max-width:768px)').matches;
-    var saved = isPhone ? null : localStorage.getItem('oa5');
-    var mode=saved;
-    if(!mode){
-      try{
-        if(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){ mode='light'; }
-        else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ mode='dark'; }
-      }catch(e){}
-    }
-    document.documentElement.setAttribute('data-theme', mode || 'dark');
+    var light = false;
+    try{ light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches; }catch(e){}
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
   }catch(e){}
 })();
 </script>
@@ -1588,11 +1558,6 @@
                 <a href="#practice" role="menuitem">Practice</a>
                 <a href="#team" role="menuitem">Our Team</a>
                 <a href="#contact" role="menuitem">Contact</a>
-            </div>
-            <div class="theme-seg" id="themeSeg" role="group" aria-label="Colour mode">
-                <button class="seg-btn" data-mode="light" aria-label="Light mode"><i class="fa-solid fa-sun"></i><span>LIGHT</span></button>
-                <span class="seg-knob" aria-hidden="true"></span>
-                <button class="seg-btn" data-mode="dark" aria-label="Dark mode"><i class="fa-solid fa-moon"></i><span>DARK</span></button>
             </div>
             <a href="#contact" class="nav-cta" aria-label="Consult the Firm">
                 Consult the Firm
@@ -2511,59 +2476,28 @@
         })();
     </script>
 <script>
-/* ---------- theme: saved choice wins, otherwise follow the device ---------- */
+/* ---------- theme: follows the device automatically, no manual switch ---------- */
 (function(){
-  var r=document.documentElement, seg=document.getElementById('themeSeg');
-  if(!seg) return;
-  var KEY='oa5';
-  var isPhone = (window.matchMedia && window.matchMedia('(max-width:768px)').matches);
-  var btns=seg.querySelectorAll('.seg-btn');
+  var r=document.documentElement;
   var meta=document.querySelector('meta[name="theme-color"]');
-
-  function saved(){ try{ return isPhone ? null : localStorage.getItem(KEY); }catch(e){ return null; } }
-  function systemMode(){
-    try{
-      if(!window.matchMedia) return null;
-      if(window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
-      if(window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-    }catch(e){}
-    return null;
-  }
-  function paint(){
-    var mode=r.getAttribute('data-theme')||'dark';
-    btns.forEach(function(b){
-      var on=(b.dataset.mode===mode);
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true':'false');
-    });
+  function apply(mode){
+    if(r.getAttribute('data-theme')!==mode){ r.setAttribute('data-theme', mode); }
     if(meta) meta.setAttribute('content', mode==='light' ? '#F7F3EA' : '#0B0A0C');
   }
-  function apply(mode, remember){
-    r.setAttribute('data-theme', mode);
-    if(remember){ try{ localStorage.setItem(KEY, mode); }catch(e){} }
-    paint();
+  function systemMode(){
+    try{
+      if(!window.matchMedia) return 'dark';
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }catch(e){ return 'dark'; }
   }
-
-  // if nothing was saved, keep following the device as it changes (sunset etc.)
-  var pref=null;
-  try{ pref = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null; }catch(e){}
-  if(pref && pref.addEventListener){
-    pref.addEventListener('change', function(e){
-      if(!saved()){ apply(e.matches ? 'light':'dark', false); }
-    });
-  } else if(pref && pref.addListener){
-    pref.addListener(function(e){ if(!saved()){ apply(e.matches ? 'light':'dark', false); } });
-  }
-
-  paint();
-
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var next=b.dataset.mode;
-      if(next===r.getAttribute('data-theme')){ return; }
-      apply(next, true);   // a real tap is remembered and never auto-overridden
-    });
-  });
+  apply(systemMode());
+  try{
+    var q=window.matchMedia('(prefers-color-scheme: light)');
+    var onChange=function(){ apply(systemMode()); };
+    if(q.addEventListener){ q.addEventListener('change', onChange); }
+    else if(q.addListener){ q.addListener(onChange); }
+  }catch(e){}
+  try{ localStorage.removeItem('oa5'); }catch(e){}
 })();
 
 /* ---------- see more ---------- */
