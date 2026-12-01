@@ -42,6 +42,12 @@ Every section of the page is covered, header to footer, including menu labels, b
 
 Lists (menu items, services, lawyers, office hours, social links) can be added, removed and reordered.
 
+### The office map
+
+**Office and hours** also holds the map that appears under the office section. The map is drawn from **Map address**: type the building and street the way you would type it into Google Maps, and the map moves to that place. **Map zoom** controls how close it sits, 16 is a few streets wide and 18 is closer in. The caption and the link label beneath it are editable too.
+
+The map opens on the firm's own Google listing, so it shows the business name, address and rating that clients see when they search for the firm.
+
 ---
 
 ## 4. Things that cannot break the site
