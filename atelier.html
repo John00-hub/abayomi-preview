@@ -1106,6 +1106,54 @@
       .location-visual::before{position:static;display:block;margin-top:12px}
     }
 
+
+    /* ---------- office map ---------- */
+    .office-map{
+      margin-top:clamp(36px,5vw,64px);
+      border-top:1px solid var(--line);
+      padding-top:clamp(28px,3.6vw,44px);
+    }
+    .office-map-frame{
+      position:relative;
+      height:clamp(300px,40vw,460px);
+      overflow:hidden;
+      background:rgba(237,231,219,.04);
+    }
+    .office-map-frame::after{
+      content:'';position:absolute;inset:0;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 1px rgba(237,231,219,.16);
+    }
+    .office-map-frame iframe{
+      display:block;width:100%;height:100%;border:0;
+      filter:grayscale(.35) contrast(1.02) brightness(.96);
+    }
+    .office-map-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      flex-wrap:wrap;
+      padding-top:14px;
+    }
+    .office-map-label{
+      font-size:8.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+      color:var(--muted-2);
+    }
+    .office-map-link{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+      color:var(--gold);text-decoration:none;
+      padding:9px 2px;border-bottom:1px solid transparent;
+      transition:border-color .25s ease,color .25s ease;
+    }
+    .office-map-link i{font-size:9px;transition:transform .25s ease}
+    .office-map-link:hover,.office-map-link:focus-visible{
+      color:var(--ivory);border-bottom-color:var(--gold);
+    }
+    .office-map-link:hover i{transform:translate(2px,-2px)}
+    @media(max-width:880px){
+      .office-map-frame{height:300px}
+      .office-map-frame iframe{filter:none}
+    }
+
     /* =====================================================================
        CONTACT
        ===================================================================== */
@@ -1514,6 +1562,9 @@
     }
 
     .nav-hamburger{min-height:44px !important;min-width:44px !important}
+
+    .location-address .address-line{display:inline}
+    .location-address br{line-height:1.72}
 </style>
 <script>window.OA_BOOTSTRAP = null;</script>
 <script src="oa-config.js"></script>
@@ -1720,6 +1771,24 @@
 </div>
 </div>
 </div>
+</div>
+
+<!-- office map -->
+<div class="office-map reveal">
+  <div class="office-map-frame">
+    <iframe
+      data-oa-map
+      title="Map showing the firm's office on Iso Pako Road, Ibadan"
+      src="https://maps.google.com/maps?q=Emi%20Abata%20Legal%20Heritage%20Building%2C%20Iso%20Pako%20Road%2C%20Ibadan%2C%20Oyo%20State%2C%20Nigeria&amp;z=16&amp;output=embed"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <div class="office-map-bar">
+    <span class="office-map-label" data-oa-map-label>OFFICE LOCATION &middot; GOOGLE MAPS</span>
+    <a class="office-map-link" data-oa-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Abata+Legal+Heritage+Building+Iso+Pako+Road+Ibadan" target="_blank" rel="noopener noreferrer">
+      <span data-oa-map-link-label>Open in Google Maps</span>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+  </div>
 </div>
 </section>
 <!-- ============ CONTACT ============ -->

@@ -306,6 +306,36 @@
     document.querySelectorAll('[data-oa="location.sub"]').forEach(function (el) { setText(el, get('location.sub')); });
     document.querySelectorAll('[data-oa="location.marker"]').forEach(function (el) { setText(el, get('location.marker')); });
     document.querySelectorAll('[data-oa="location.hoursTitle"]').forEach(function (el) { setText(el, get('location.hoursTitle')); });
+    /* the office map: built from the address the firm enters, so changing
+       the address in the portal moves the map with it */
+    var mapFrame = document.querySelector('[data-oa-map]');
+    if (mapFrame) {
+      var mq = get('location.mapQuery');
+      if (mq) {
+        var zoom = get('location.mapZoom') || '16';
+        var want = 'https://maps.google.com/maps?q=' + encodeURIComponent(mq) + '&z=' + encodeURIComponent(zoom) + '&output=embed';
+        if (mapFrame.getAttribute('src') !== want) mapFrame.setAttribute('src', want);
+      }
+      /* when the firm supplies the exact map link, pin the map to the place
+         Google holds for them rather than to a street-level guess */
+      var mapsLink = get('location.mapLink');
+      var pin = /[?&](?:cid|place_id|query_place_id)=([^&]+)/.exec(mapsLink || '');
+      if (pin) {
+        var pinned = 'https://maps.google.com/maps?cid=' + pin[1] + '&z=' + (get('location.mapZoom') || '16') + '&output=embed';
+        if (mapFrame.getAttribute('src') !== pinned) mapFrame.setAttribute('src', pinned);
+      }
+    }
+    var openLink = document.querySelector('[data-oa-map-link]');
+    if (openLink) {
+      var mq2 = get('location.mapQuery');
+      if (mq2) {
+        openLink.setAttribute('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mq2));
+        openLink.setAttribute('aria-label', (get('location.mapLinkLabel') || 'Open in Google Maps') + ': ' + mq2);
+      }
+    }
+    document.querySelectorAll('[data-oa-map-label]').forEach(function (el) { setText(el, get('location.mapLabel')); });
+    document.querySelectorAll('[data-oa-map-link-label]').forEach(function (el) { setText(el, get('location.mapLinkLabel')); });
+
     document.querySelectorAll('[data-oa="location.directionsLabel"]').forEach(function (el) {
       setText(el, get('location.directionsLabel'));
       if (get('location.directionsHref')) el.setAttribute('href', get('location.directionsHref'));
@@ -315,10 +345,12 @@
     var addr = document.querySelector('[data-oa-list="location.addressLines"]');
     if (addr && d.location && d.location.addressLines) {
       addr.innerHTML = '';
-      d.location.addressLines.forEach(function (line) {
+      d.location.addressLines.forEach(function (line, i) {
         var s = document.createElement('span');
+        s.className = 'address-line';
         s.textContent = line || '';
         addr.appendChild(s);
+        if (i < d.location.addressLines.length - 1) addr.appendChild(document.createElement('br'));
       });
     }
     var hours = document.querySelector('[data-oa-list="location.hours"]');

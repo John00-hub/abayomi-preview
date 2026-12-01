@@ -191,6 +191,11 @@
       addressLines: ['Emi Abata Legal Heritage Building', 'Opposite Gateway Baptist Church', 'Iso Pako Road', 'Ibadan, Oyo State', 'Nigeria'],
       directionsLabel: 'GET DIRECTIONS',
       directionsHref: 'https://www.google.com/maps/search/?api=1&query=Emi+Abata+Legal+Heritage+Building+Iso+Pako+Road+Ibadan',
+      mapQuery: 'O. Abayomi & Associates, Iso Pako Road, Ibadan',
+      mapLink: '',
+      mapZoom: '16',
+      mapLabel: 'OFFICE LOCATION · GOOGLE MAPS',
+      mapLinkLabel: 'Open in Google Maps',
       hoursTitle: 'Office Hours',
       openLabel: 'OPEN NOW',
       closedLabel: 'CLOSED NOW',
@@ -357,5 +362,8 @@
 
   window.OA_DEFAULTS = clone(DEFAULTS);
   window.OA = API;
+  /* a page that carries its own copy (a published page) always wins over
+     leftover browser storage. Local storage is only a convenience for the
+     editing preview. */
   window.OA_CONTENT = (window.OA_BOOTSTRAP || API.load());
 })();

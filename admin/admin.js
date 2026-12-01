@@ -606,6 +606,16 @@
           fieldRow('Directions button', 'location.directionsLabel'),
           fieldRow('Directions link', 'location.directionsHref')
         ) +
+        '<div class="row"><h3>Map on the website</h3>' +
+        '<p class="help">The map is drawn from this address. Change it here and the map moves.</p></div>' +
+        fieldRow('Map address', 'location.mapQuery', {
+          help: 'The building and street as you would type them into Google Maps.'
+        }) +
+        twoCol(
+          fieldRow('Map zoom, 1 to 20', 'location.mapZoom', { help: '16 is a few streets wide. 18 is closer in.' }),
+          fieldRow('Caption above the map', 'location.mapLabel')
+        ) +
+        fieldRow('Link label on the map', 'location.mapLinkLabel') +
         '<div class="row"><label>Opening hours</label>' + hours + '</div>' +
         twoCol(
           fieldRow('Open badge', 'location.openLabel'),
