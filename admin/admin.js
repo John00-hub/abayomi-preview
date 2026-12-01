@@ -33,7 +33,6 @@
     authed: false,
     user: null,         /* { id, email } */
     role: 'editor',
-    aal: 'aal1',
     saveTimer: null,
     saving: false,
     lastSavedAt: null
@@ -256,56 +255,13 @@
   function afterSignIn(errEl) {
     return api('/auth/v1/user').then(function (u) {
       state.user = { id: u.id, email: u.email };
-      state.factors = u.factors || [];
-      state.aal = u.aal || 'aal1';
       return loadStaff();
     }).then(function () {
-      return checkMfa();
-    }).then(function (needMfa) {
-      if (needMfa) {
-        $('#mfaStep').style.display = 'block';
-        $('#signinBtn').style.display = 'none';
-        errEl.classList.remove('show');
-        return false;
-      }
       return enterApp();
+    }).catch(function (e) {
+      if (errEl) { errEl.textContent = e.message; errEl.classList.add('show'); }
+      return false;
     });
-  }
-
-  function checkMfa() {
-    var verified = (state.factors || []).filter(function (f) {
-      return f.status === 'verified' && f.factor_type === 'totp';
-    });
-    if (!verified.length) return Promise.resolve(false);
-    state.mfaFactorId = verified[0].id;
-    return Promise.resolve(true);
-  }
-
-  function verifyMfa(code, errEl) {
-    errEl.classList.remove('show');
-    if (!/^\d{6}$/.test(code)) {
-      errEl.textContent = 'Enter the six-digit code from your authenticator app.';
-      errEl.classList.add('show');
-      return Promise.resolve();
-    }
-    var challenge;
-    return api('/auth/v1/factors/' + state.mfaFactorId + '/challenge', { method: 'POST', body: {} })
-      .then(function (c) {
-        challenge = c.id;
-        return api('/auth/v1/factors/' + state.mfaFactorId + '/verify', {
-          method: 'POST',
-          body: { challenge_id: challenge, code: code }
-        });
-      })
-      .then(function (res) {
-        if (res && res.access_token) writeSession(res);
-        $('#mfaStep').style.display = 'none';
-        return enterApp();
-      })
-      .catch(function (e) {
-        errEl.textContent = 'That code was not accepted. Check your authenticator app and try again.';
-        errEl.classList.add('show');
-      });
   }
 
   /* who is this, and what may they do? */
@@ -318,7 +274,6 @@
         }
         state.role = row.role;
         state.name = row.full_name || state.user.email;
-        state.mfaRequired = true;
         return row;
       });
   }
@@ -748,10 +703,6 @@
         '<div class="row"><label for="pw2">Repeat it</label><input class="in" id="pw2" type="password" autocomplete="new-password"></div>' +
         '<div class="row"><button class="addbtn" type="button" id="savePw">Save the new password</button></div>' +
         '<p class="help">Use at least eight characters. The new password takes effect immediately and is not written anywhere in this page.</p>' +
-        '<div class="row"><h3>Two-step verification</h3>' +
-        '<p class="help">Adds a six-digit code from an authenticator app. Once it is switched on, changing the website requires that code as well as the password.</p>' +
-        '<button class="addbtn" type="button" id="startMfa">Set up two-step verification</button>' +
-        '<div id="mfaSetup"></div></div>' +
         '</div>';
     },
 
@@ -1021,44 +972,6 @@
         .then(function () { savePw.disabled = false; });
     });
 
-    var startMfa = $('#startMfa', host);
-    if (startMfa) startMfa.addEventListener('click', function () {
-      startMfa.disabled = true;
-      api('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', friendly_name: 'Content Manager' } })
-        .then(function (f) {
-          state.mfaFactorId = f.id;
-          var secret = (f.totp && f.totp.secret) || '';
-          var uri = (f.totp && f.totp.uri) || '';
-          var box = $('#mfaSetup');
-          box.innerHTML =
-            '<div class="row"><h3>Step 1</h3>' +
-            '<p class="help">Open your authenticator app and add a new account with this key:</p>' +
-            '<code class="secret" id="mfaSecret">' + esc(secret.replace(/(.{4})/g, '$1 ')) + '</code>' +
-            '<p class="help">' + (uri ? 'Or open this link on the phone that has the app: <a href="' + esc(uri) + '">add to authenticator</a>.' : '') + '</p></div>' +
-            '<div class="row"><h3>Step 2</h3><label for="mfaConfirm">Enter the six-digit code the app shows</label>' +
-            '<input class="in" id="mfaConfirm" inputmode="numeric" maxlength="6" placeholder="000000">' +
-            '<button class="addbtn" type="button" id="mfaConfirmBtn">Turn on two-step verification</button></div>';
-          $('#mfaConfirmBtn').addEventListener('click', function () {
-            var code = $('#mfaConfirm').value.trim();
-            api('/auth/v1/factors/' + f.id + '/challenge', { method: 'POST', body: {} })
-              .then(function (c) {
-                return api('/auth/v1/factors/' + f.id + '/verify', { method: 'POST', body: { challenge_id: c.id, code: code } });
-              })
-              .then(function (res) {
-                if (res && res.access_token) writeSession(res);
-                toast('Two-step verification is on. You will be asked for a code at each sign-in.');
-                logAction('enabled two-step verification');
-                box.innerHTML = '<p class="help">Two-step verification is switched on for this account.</p>';
-              })
-              .catch(function (e) { toast('That code was not accepted: ' + e.message, true); });
-          });
-        })
-        .catch(function (e) {
-          toast('Could not start the setup: ' + e.message, true);
-          startMfa.disabled = false;
-        });
-    });
-
     /* reset */
     var rs = $('#doReset', host);
     if (rs) rs.addEventListener('click', function () {
@@ -1200,26 +1113,8 @@
     if (readSession()) {
       api('/auth/v1/user').then(function (u) {
         state.user = { id: u.id, email: u.email };
-        state.factors = u.factors || [];
-        state.aal = u.aal || 'aal1';
-        return loadStaff().then(function () {
-          var verified = state.factors.filter(function (x) {
-            return x.status === 'verified' && x.factor_type === 'totp';
-          });
-          if (!verified.length) return enterApp();
-          state.mfaFactorId = verified[0].id;
-          if (state.aal === 'aal2') return enterApp();
-          /* the password was accepted but the second step was not done */
-          $('#signin').style.display = '';
-          $('#mfaStep').style.display = 'block';
-          $('#signinBtn').style.display = 'none';
-          var e = $('#signinError');
-          e.textContent = 'Enter the six-digit code from your authenticator app to continue.';
-          e.classList.add('show');
-        });
-      }).catch(function () {
-        endSession();
-      });
+        return loadStaff().then(function () { return enterApp(); });
+      }).catch(function () { endSession(); });
     } else {
       api('/rest/v1/site_content?select=state&state=eq.published')
         .then(function () { $('#signinHint').textContent = 'Access is limited to staff accounts. Forgotten passwords are reset by an administrator.'; })
@@ -1241,11 +1136,6 @@
       signIn(email, pw, err).then(function () {
         btn.disabled = false; btn.textContent = 'Sign in';
       });
-    });
-
-    var mb = $('#mfaBtn');
-    if (mb) mb.addEventListener('click', function () {
-      verifyMfa($('#mfaCode').value.trim(), $('#signinError'));
     });
 
     $$('#sideNav button[data-tab]').forEach(function (b) {

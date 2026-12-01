@@ -10,7 +10,6 @@ Link: `https://john00-hub.github.io/abayomi-preview/admin/`
 
 1. Enter the email address registered to the account.
 2. Enter the password.
-3. If two-step verification is switched on for that account, enter the six-digit code from the authenticator app.
 
 Access is limited to named staff accounts. Public sign-up is disabled, so nobody can create an account from the page.
 
@@ -69,15 +68,11 @@ Every save, publish, role change and suspension is recorded in the **Change log*
 
 ---
 
-## 6. Passwords and two-step verification
+## 6. Passwords
 
 - Change your password under **My account**. Passwords are stored by the authentication service, never in the page.
-- **Set up two-step verification** under **My account** shows a key to add to any authenticator app (Google Authenticator, Microsoft Authenticator, Authy, 1Password). Enter the six-digit code it produces to switch it on.
-- Once it is switched on, a password alone is not enough: the server refuses every change until the code has been entered. This is enforced in the database, not in the browser.
-
-If a phone is lost, an administrator resets the account from the Supabase dashboard.
-
----
+- If a password is forgotten, an administrator resets it from the Supabase dashboard. There is no self-service reset link, by design, because the portal has no public sign-up.
+- Two-step verification is not enabled. Sign-in is email address and password only.
 
 ## 7. How the website reads its words
 
@@ -121,15 +116,15 @@ These limits are enforced by the database, so they hold even if somebody opens t
 
 | Person | Email | Role |
 |---|---|---|
-| Olusegun Abayomi | soabayomi2013@gmail.com | Administrator, two-step verification switched on |
+| Olusegun Abayomi | soabayomi2013@gmail.com | Administrator |
 
 The password was set during handover and is given separately, not in this document. Change it under **My account** at first sign-in.
 
 A test editor account (`soabayomi2013+editor@gmail.com`) exists and can be used to see what an editor sees. Suspend or delete it once the firm has its own second user.
 
 - **Tables.** `site_content` (one row each for `draft` and `published`, a single JSON document), `site_content_history` (written by a trigger on every save), `staff` (user, role, active flag), `audit_log`.
-- **Security.** Row level security on all four tables. Public read is restricted to `state = 'published'`. Writes require an active staff row. Publishing requires the `admin` role. If a user has a verified authenticator factor, the database additionally requires an `aal2` session for all writes.
-- **Functions.** `restore_version`, `publish_version`, `is_staff`, `is_admin`, `mfa_ok`.
+- **Security.** Row level security on all four tables. Public read is restricted to `state = 'published'`. Writes require an active staff row. Publishing requires the `admin` role.
+- **Functions.** `restore_version`, `publish_version`, `is_staff`, `is_admin`.
 - **Client files.** `oa-config.js` holds the project URL and the publishable key only. That key is designed to be public; the database is what enforces access.
 - **Site loading.** `oa-fetch.js` fetches the published row, merges it over the embedded copy, and repaints. The Content Manager pushes its draft into the preview frame, which sets `OA_EDIT_MODE` so the published copy can never paint over unsaved work.
 
