@@ -2766,8 +2766,12 @@ html[data-theme="light"] .practice-note{color:rgba(23,20,24,.62)}
                         errorMessage = 'Please enter a valid email address.';
                     }
                 } else if (input.type === 'tel' && input.value.trim()) {
-                    const phonePattern = /^[+\d][\d\s\-()]{6,19}$/;
-                    if (!phonePattern.test(input.value.trim())) {
+                    // characters must look like a phone number, and the digits
+                    // themselves must be a real length: 10 for a Nigerian number,
+                    // up to 15 for an international one.
+                    const phoneShape = /^[+\d(][\d\s\-()+]*$/;
+                    const digitsOnly = input.value.replace(/\D/g, '');
+                    if (!phoneShape.test(input.value.trim()) || digitsOnly.length < 10 || digitsOnly.length > 15) {
                         isValid = false;
                         errorMessage = 'Please enter a valid phone number.';
                     }
