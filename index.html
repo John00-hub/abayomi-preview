@@ -1793,6 +1793,42 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
   .why-grid .why-item:nth-child(3){grid-column:1/-1}
   .why-grid .why-item:nth-child(3) .why-copy{max-width:88ch}
 }
+.form-duplicate{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--gold)}
+html[data-theme="light"] .form-duplicate{color:var(--wine)}
+
+/* the success and failure panels sit inside the form, fill the column and read as one block */
+.form-success.visible, .form-failure.visible{
+  display:flex;flex-direction:column;gap:14px;
+  padding:clamp(22px,3vw,32px);
+  border:1px solid var(--line);
+  border-left:2px solid var(--brass);
+  background:rgba(195,168,116,.06);
+}
+.form-success.visible .form-success-title,
+.form-failure.visible .form-success-title{margin:0}
+.form-success.visible .form-success-copy,
+.form-failure.visible .form-success-copy{max-width:46ch}
+.form-success.visible .form-success-call,
+.form-failure.visible .form-success-call{margin-top:2px}
+html[data-theme="light"] .form-success.visible,
+html[data-theme="light"] .form-failure.visible{background:rgba(106,27,39,.05);border-color:rgba(23,20,24,.14);border-left-color:var(--wine)}
+/* the note under the practice list sits under the rows, ruled off from them */
+.practice-note{
+  margin-top:clamp(22px,3vw,34px);
+  padding-top:clamp(18px,2.4vw,26px);
+  border-top:1px solid var(--line);
+  font-size:.92rem;line-height:1.75;
+  color:var(--muted-2);
+  max-width:64ch;
+}
+html[data-theme="light"] .practice-note{color:rgba(23,20,24,.62)}
+/* five principles close cleanly: the last one runs full width */
+@media (min-width:821px){
+  .why-grid .why-item:last-child{grid-column:1/-1}
+  .why-grid .why-item:last-child .why-copy{max-width:88ch}
+}
+/* the practice note wants a little air before the next section */
+.practice .container > .practice-note{margin-bottom:clamp(10px,1.6vw,18px)}
 
 </style>
 <script>
@@ -1886,7 +1922,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                     Sound Counsel.<br><em>Deliberate Representation.</em>
                 </h1>
                 <p class="hero-copy reveal visible">
-                    Based in Ibadan, Oyo State, O. Abayomi &amp; Associates is a Nigerian law firm advising and representing individuals, businesses and institutions across a range of legal matters. The firm&rsquo;s practice encompasses legal advisory, litigation, property transactions, corporate and commercial matters, arbitration, mediation and notarial services.
+                    Based in Ibadan, Oyo State, O. Abayomi &amp; Associates advises and represents individuals, businesses and institutions in a range of legal matters, including litigation, property transactions, corporate and commercial matters, arbitration, mediation and notarial services.
                 </p>
                 <div class="hero-buttons reveal visible">
                     <a href="#practice" class="btn-primary">
@@ -1915,16 +1951,16 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
         <div class="firm-watermark" aria-hidden="true">A</div>
         <div class="container">
             <p class="section-label reveal">ABOUT O. ABAYOMI &amp; ASSOCIATES</p>
-            <h2 class="section-title reveal">A Practice Built on<br><em>Professional Responsibility.</em></h2>
-            <p class="section-subtitle reveal">O. Abayomi &amp; Associates provides advisory, transactional and dispute resolution services to individuals, businesses and institutions.</p>
+            <h2 class="section-title reveal">A Practice Built on<br><em>Expertise and Integrity.</em></h2>
+            <p class="section-subtitle reveal">O. Abayomi &amp; Associates provides legal advisory, transactional and dispute resolution services to individuals, businesses and institutions.</p>
             <div class="firm-grid">
                 <div class="firm-copy reveal">
                     <p>
-                        The firm&rsquo;s work encompasses contentious and non contentious matters, including litigation, property transactions, corporate and commercial instructions, arbitration, mediation and notarial services.
+                        The firm handles contentious and non contentious matters across litigation, property transactions, corporate and commercial practice, arbitration, mediation and notarial services.
                         <br><br>
-                        From its office in Ibadan, the firm receives instructions from clients across Oyo State, other parts of Nigeria and persons resident abroad. Consultations and professional engagements can be arranged to accommodate clients outside its immediate geographical location.
+                        Based in Ibadan, the firm receives instructions from clients across Oyo State, other parts of Nigeria and persons resident abroad. Consultations can be arranged remotely where necessary.
                         <br><br>
-                        The firm recognises that every legal instruction carries distinct circumstances, obligations and consequences. Its approach is grounded in careful consideration of the facts, applicable law and the client&rsquo;s legitimate interests.
+                        The firm approaches each instruction with careful consideration of the facts, applicable law and the work required.
                     </p>
                     <div class="firm-divider" aria-hidden="true"></div>
                     <a href="#practice" class="statement-link">Explore Our Practice Areas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -1956,9 +1992,10 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
         <div class="container">
             <div class="practice-header">
                 <p class="section-label reveal">AREAS OF PRACTICE</p>
-                <h2 class="section-title reveal">Legal Services Across<br><em>Distinct Areas of Practice.</em></h2>
-                <p class="section-subtitle reveal">The firm undertakes legal instructions involving disputes, property interests, commercial relationships and formal documentation. Each matter is considered on its individual facts and the legal requirements governing it.</p>
+                <h2 class="section-title reveal">Our Areas<br><em>of Practice.</em></h2>
+                <p class="section-subtitle reveal">The firm advises and represents clients in disputes, property matters, commercial transactions and formal documentation. Each instruction is considered on its facts and the legal requirements applicable to it.</p>
             </div>
+            <p class="practice-note reveal">Documents intended for use abroad may be subject to additional authentication or acceptance requirements imposed by the receiving authority.</p>
             <div class="practice-list" role="list">
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">01</span>
@@ -1966,9 +2003,9 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <p class="practice-kicker">COURT REPRESENTATION &middot; ADVOCACY &middot; DISPUTE MANAGEMENT</p>
                         <h3 class="practice-title">Litigation</h3>
                         <p class="practice-description">
-                            Advocacy Informed by Preparation and Legal Judgment.
+                            Advocacy, Preparation and Representation.
                         </p>
-                        <p class="practice-description">Effective litigation requires a proper understanding of the facts, applicable law, available remedies and procedural requirements. The firm advises and represents clients in civil and criminal proceedings, as well as matrimonial causes. Its work includes the assessment of legal claims, preparation of court processes, development of case strategy, trial preparation and representation before the appropriate courts. Clients are advised on the legal position of their matters, the available courses of action and the procedural implications of each stage of proceedings.</p>
+                        <p class="practice-description">The firm advises and represents clients in civil and criminal proceedings, including matrimonial causes. Its work includes assessing claims, preparing court processes, advising on case strategy and representing clients in proceedings before the appropriate courts.</p>
                         <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
                             <li>Civil litigation</li>
@@ -1988,17 +2025,17 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <p class="practice-kicker">PROPERTY TRANSACTIONS &middot; LAND INTERESTS &middot; DEVELOPMENT AGREEMENTS</p>
                         <h3 class="practice-title">Real Estate &amp; Construction</h3>
                         <p class="practice-description">
-                            Protecting Interests in Property and Development.
+                            Property Transactions and Development Matters.
                         </p>
-                        <p class="practice-description">Property transactions demand careful attention to ownership, title documentation, contractual obligations and applicable statutory requirements. The firm advises on land acquisitions, title investigation, property documentation and the perfection of interests in land, including matters involving Governor&rsquo;s Consent. Its work also extends to leases, tenancy arrangements and construction or development agreements. Where disagreements arise over ownership, occupation, contractual obligations or other property interests, the firm advises on the relevant legal position and available remedies.</p>
+                        <p class="practice-description">The firm advises on land acquisitions, title investigation, property documentation and the perfection of interests in land, including matters involving Governor&rsquo;s Consent. It also assists with leases, tenancy arrangements and construction or development agreements, as well as disputes involving property interests.</p>
                         <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
                             <li>Land acquisition and title investigation</li>
                             <li>Verification of ownership and title documentation</li>
-                            <li>Perfection of title and Governor&rsquo;s Consent</li>
+                            <li>Title perfection and Governor&rsquo;s Consent</li>
                             <li>Leases and tenancy arrangements</li>
                             <li>Construction and development agreements</li>
-                            <li>Property and land related disputes</li>
+                            <li>Property and land-related disputes</li>
                         </ul>
                     </div>
                     <a class="practice-arrow" href="#contact" aria-label="Enquire about Real Estate &amp;amp; Construction"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -2010,9 +2047,9 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <p class="practice-kicker">BUSINESS ESTABLISHMENT &middot; CORPORATE ADVISORY &middot; COMMERCIAL AGREEMENTS</p>
                         <h3 class="practice-title">Corporate &amp; Commercial</h3>
                         <p class="practice-description">
-                            Legal Foundations for Commercial Activity.
+                            Legal Support for Business and Commercial Transactions.
                         </p>
-                        <p class="practice-description">Businesses operate within a framework of corporate obligations, contractual relationships and regulatory requirements. Understanding these obligations is essential to establishing and conducting business responsibly. The firm advises businesses, founders and investors on business establishment, corporate documentation and commercial transactions. Its work includes assistance with incorporation, preparation and review of commercial agreements, corporate advisory and regulatory compliance matters. The objective is to help clients understand the legal implications of their business decisions and document their commercial relationships appropriately.</p>
+                        <p class="practice-description">The firm advises businesses, founders and investors on business establishment, corporate documentation and commercial transactions. Its work includes assistance with incorporation, the preparation and review of commercial agreements, corporate advisory and regulatory compliance matters.</p>
                         <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
                             <li>Business registration and incorporation</li>
@@ -2032,16 +2069,16 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <p class="practice-kicker">ALTERNATIVE DISPUTE RESOLUTION &middot; NEGOTIATION &middot; SETTLEMENT</p>
                         <h3 class="practice-title">Arbitration &amp; Mediation</h3>
                         <p class="practice-description">
-                            Appropriate Processes for Resolving Disputes.
+                            Advice and Support in Dispute Resolution.
                         </p>
-                        <p class="practice-description">The resolution of a dispute does not always require a conventional court proceeding. Depending on the nature of the disagreement, the parties&rsquo; contractual arrangements and the applicable law, alternative dispute resolution may offer an appropriate process. The firm advises clients on arbitration and mediation, assists with negotiations and settlement arrangements, and provides legal support throughout relevant proceedings. The choice of process is guided by the circumstances of the dispute, the remedies sought and the interests of the parties concerned.</p>
+                        <p class="practice-description">Depending on the nature of a dispute, the parties&rsquo; agreements and the applicable law, alternative dispute resolution may provide an appropriate route to resolving disagreements. The firm advises clients on arbitration and mediation, assists with negotiations and settlement arrangements, and provides legal support in relevant proceedings.</p>
                         <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
-                            <li>Arbitration related legal advice and representation</li>
+                            <li>Arbitration-related legal advice and representation</li>
                             <li>Mediation support</li>
                             <li>Negotiation and settlement documentation</li>
-                            <li>Review of arbitration agreements and dispute resolution clauses</li>
-                            <li>Advice on appropriate dispute resolution processes</li>
+                            <li>Review of arbitration agreements and dispute-resolution clauses</li>
+                            <li>Advice on appropriate dispute-resolution processes</li>
                         </ul>
                     </div>
                     <a class="practice-arrow" href="#contact" aria-label="Enquire about Arbitration &amp;amp; Mediation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -2053,9 +2090,9 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <p class="practice-kicker">NOTARIAL ATTESTATION &middot; CERTIFICATION &middot; DOCUMENT EXECUTION</p>
                         <h3 class="practice-title">Notary Services</h3>
                         <p class="practice-description">
-                            Accuracy and Formality in Document Authentication.
+                            Notarial Attestation and Document Certification.
                         </p>
-                        <p class="practice-description">Notarial acts serve important evidential and documentary purposes. Their proper execution requires attention to the identity of the parties, the nature of the document and the formal requirements applicable to the transaction. The firm provides notarial services involving the attestation, authentication and certification of documents, subject to applicable requirements. Requests involving documents intended for use outside Nigeria are considered with reference to the requirements of the receiving authority and relevant jurisdiction. Notarisation alone does not guarantee acceptance by every foreign authority.</p>
+                        <p class="practice-description">The firm provides notarial services involving the attestation, authentication and certification of documents, subject to applicable requirements. Requests involving documents intended for use outside Nigeria are considered with regard to the requirements of the receiving authority and relevant jurisdiction.</p>
                         <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
                             <li>Powers of attorney</li>
@@ -2077,34 +2114,34 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
         <div class="container">
             <div class="why-header">
                 <p class="section-label reveal">OUR PROFESSIONAL COMMITMENT</p>
-                <h2 class="section-title reveal">Sound Judgment.<br><em>Accountable Legal Service.</em></h2>
-                <p class="section-subtitle reveal">The handling of a legal matter requires more than familiarity with the law. It requires professional judgment, attention to detail and a clear understanding of the responsibilities owed to the client.</p>
+                <h2 class="section-title reveal">How We Handle<br><em>Every Instruction.</em></h2>
+                <p class="section-subtitle reveal">A legal engagement requires clear communication, proper attention to the matter and an understanding of the work involved. The firm&rsquo;s approach is guided by the following principles.</p>
             </div>
             <div class="why-grid">
                 <article class="why-item reveal">
                     <span class="why-num">01</span>
-                    <h3 class="why-title">Professional Accountability</h3>
-                    <p class="why-copy">The firm places importance on the proper handling of instructions, professional oversight and accountability in the conduct of legal work.</p>
+                    <h3 class="why-title">Professional Oversight</h3>
+                    <p class="why-copy">Instructions are handled with attention to professional responsibilities, appropriate supervision and the requirements of the matter.</p>
                 </article>
                 <article class="why-item reveal">
                     <span class="why-num">02</span>
                     <h3 class="why-title">Clarity of Advice</h3>
-                    <p class="why-copy">Clients need to understand their legal position, available options and the implications of proposed action. The firm seeks to communicate legal issues in clear, practical terms.</p>
+                    <p class="why-copy">Clients should understand their legal position, available options and the implications of proposed action. The firm seeks to communicate legal issues in clear, practical terms.</p>
                 </article>
                 <article class="why-item reveal">
                     <span class="why-num">03</span>
                     <h3 class="why-title">Attention to Individual Circumstances</h3>
-                    <p class="why-copy">No two legal matters are identical. Advice and representation are approached with consideration of the facts, applicable law and the particular interests involved.</p>
+                    <p class="why-copy">The facts and legal issues differ from one matter to another. The firm considers the circumstances of each instruction when advising on the available options.</p>
                 </article>
-            </div>
-            <div class="commitment-strip reveal">
-                <article class="commitment-item">
-                    <h3 class="commitment-title">Transparency in Engagements</h3>
-                    <p class="commitment-copy">The scope of an instruction, professional responsibilities and applicable fees should be understood before work proceeds. The firm places importance on communicating these matters clearly.</p>
+                <article class="why-item reveal">
+                    <span class="why-num">04</span>
+                    <h3 class="why-title">Transparency in Engagements</h3>
+                    <p class="why-copy">The scope of work, professional responsibilities, applicable fees and relevant engagement terms are communicated before the firm proceeds with an instruction.</p>
                 </article>
-                <article class="commitment-item">
-                    <h3 class="commitment-title">Accessible Legal Services</h3>
-                    <p class="commitment-copy">The firm receives instructions from clients within and outside Nigeria. Consultations can be arranged remotely where physical attendance is impractical.</p>
+                <article class="why-item reveal">
+                    <span class="why-num">05</span>
+                    <h3 class="why-title">Accessibility</h3>
+                    <p class="why-copy">The firm receives instructions from clients within and outside Nigeria. Where physical attendance is impractical, consultations can be arranged remotely.</p>
                 </article>
             </div>
         </div>
@@ -2116,42 +2153,42 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
             <p class="statement-label reveal">THE CLIENT ENGAGEMENT PROCESS</p>
             <div class="statement-body">
                 <h2 class="statement-title reveal">A Clear Approach to <em>Every Instruction.</em></h2>
-                <p class="statement-copy reveal">A properly managed legal engagement begins with understanding the matter and establishing the work required.</p>
+                <p class="statement-copy reveal">Every engagement begins with understanding the matter and establishing the work required.</p>
             </div>
             <div class="step-list">
                 <article class="step-item reveal">
                     <span class="step-num">01</span>
                     <div class="step-body">
                         <h3 class="step-title">Initial Enquiry</h3>
-                        <p class="step-copy">The firm receives the client&rsquo;s enquiry and establishes the general nature of the legal issue, transaction or assistance required.</p>
+                        <p class="step-copy">The firm receives the enquiry and obtains an overview of the legal issue, transaction or assistance required.</p>
                     </div>
                 </article>
                 <article class="step-item reveal">
                     <span class="step-num">02</span>
                     <div class="step-body">
                         <h3 class="step-title">Preliminary Assessment</h3>
-                        <p class="step-copy">The relevant circumstances and available information are considered to identify the legal issues involved and determine whether the firm can accept the instruction.</p>
+                        <p class="step-copy">The information provided is considered to identify the relevant legal issues and determine whether the firm is able to assist.</p>
                     </div>
                 </article>
                 <article class="step-item reveal">
                     <span class="step-num">03</span>
                     <div class="step-body">
                         <h3 class="step-title">Scope and Engagement</h3>
-                        <p class="step-copy">Where the firm agrees to undertake the matter, the scope of work, professional responsibilities, applicable fees and relevant engagement terms are communicated to the client.</p>
+                        <p class="step-copy">Where the firm accepts the instruction, the scope of work, professional responsibilities, applicable fees and engagement terms are communicated.</p>
                     </div>
                 </article>
                 <article class="step-item reveal">
                     <span class="step-num">04</span>
                     <div class="step-body">
                         <h3 class="step-title">Legal Work and Representation</h3>
-                        <p class="step-copy">The assigned legal practitioner undertakes the agreed work, including research, documentation, advisory services, negotiations or representation, as applicable.</p>
+                        <p class="step-copy">The assigned legal practitioner undertakes the agreed work, which may include research, documentation, advisory services, negotiations or representation.</p>
                     </div>
                 </article>
                 <article class="step-item reveal">
                     <span class="step-num">05</span>
                     <div class="step-body">
                         <h3 class="step-title">Communication and Further Action</h3>
-                        <p class="step-copy">Material developments are communicated to the client. Where further steps become necessary, the client is advised on the relevant legal position and available options.</p>
+                        <p class="step-copy">Relevant developments are communicated to the client, together with advice on any further steps that may be required.</p>
                     </div>
                 </article>
             </div>
@@ -2164,23 +2201,23 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
             <div class="dispute-header">
                 <p class="section-label reveal">RESOLVING LEGAL DISAGREEMENTS</p>
                 <h2 class="section-title reveal">The Process Should<br><em>Reflect the Dispute.</em></h2>
-                <p class="section-subtitle reveal">The appropriate approach to resolving a dispute depends on its subject matter, the parties involved, the remedies sought and the legal framework governing the disagreement. The firm advises clients on the available processes and provides legal support in litigation, arbitration and mediation.</p>
+                <p class="section-subtitle reveal">The appropriate approach to resolving a dispute depends on its subject matter, the parties involved, the remedies sought, any relevant agreement and the applicable law. The firm advises clients on available processes and provides legal support in litigation, arbitration and mediation.</p>
             </div>
             <div class="dispute-panels">
                 <div class="dispute-panel reveal">
                     <i class="fa-solid fa-handshake dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Mediation</h3>
-                    <p class="dispute-panel-copy">A facilitated process through which parties attempt to reach a mutually acceptable settlement with the assistance of a neutral third party. The firm assists clients in evaluating settlement proposals, preparing for mediation and documenting agreed terms.</p>
+                    <p class="dispute-panel-copy">Mediation is a facilitated process in which parties seek to reach a mutually acceptable resolution with the assistance of a neutral third party. The firm supports clients in evaluating settlement proposals, preparing for mediation and documenting agreed terms.</p>
                 </div>
                 <div class="dispute-panel reveal reveal-delay-2">
                     <i class="fa-solid fa-scale-balanced dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Arbitration</h3>
-                    <p class="dispute-panel-copy">The submission of a dispute to an independent arbitrator or tribunal for determination in accordance with the parties&rsquo; agreement and applicable law. The firm advises and represents clients in arbitration related matters, including the preparation of claims, responses and supporting documentation.</p>
+                    <p class="dispute-panel-copy">Arbitration involves the submission of a dispute to an independent arbitrator or tribunal for determination in accordance with the parties&rsquo; agreement and applicable law. The firm advises and represents clients in arbitration-related matters, including the preparation of claims, responses and supporting documentation.</p>
                 </div>
                 <div class="dispute-panel reveal">
                     <i class="fa-solid fa-gavel dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Litigation</h3>
-                    <p class="dispute-panel-copy">Where judicial determination is appropriate or necessary, litigation provides a formal process for resolving disputes through the courts. The firm advises and represents clients in the relevant proceedings, from preliminary assessment and preparation of court processes to trial and subsequent proceedings, where applicable.</p>
+                    <p class="dispute-panel-copy">Litigation provides a formal process for resolving disputes through the courts. Where court proceedings are appropriate or necessary, the firm advises and represents clients through the relevant stages, including the preparation of court processes, trial and subsequent proceedings, where applicable.</p>
                 </div>
             </div>
         </div>
@@ -2216,22 +2253,21 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                     <div class="team-portrait" aria-hidden="true"><span>OA</span></div>
                     <h3 class="team-name">Olusegun Abayomi, Esq.</h3>
                     <p class="team-role">Managing Counsel</p>
-                    <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm&rsquo;s practice. His stated areas of work encompass civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
+                    <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm. His practice includes civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>His role as Managing Counsel places him at the centre of the firm&rsquo;s professional oversight, with responsibility for maintaining attention to the legal and procedural requirements of matters entrusted to the practice.</p>
                         <p>He provides leadership in the handling of client instructions and the direction of the firm&rsquo;s legal practice.</p>
-                    </div>
+                        </div>
                 </article>
 
                 <article class="team-card reveal">
                     <div class="team-portrait" aria-hidden="true"><span>OP</span></div>
                     <h3 class="team-name">Oladipupo Taiwo Paul, Esq.</h3>
                     <p class="team-role">Head of Chambers</p>
-                    <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers. His role encompasses client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
+                    <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers. His role includes client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>He supports the coordination of client communications and the orderly administration of the firm&rsquo;s files.</p>
+                        <p>He is the first point of contact for a new instruction, and keeps affairs between counsel, court and client in order.</p>
                     </div>
                 </article>
 
@@ -2268,7 +2304,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                 <p class="section-label reveal">VISIT THE FIRM</p>
                 <h2 class="location-title reveal">Our Office<br><em>in Ibadan.</em></h2>
                 <p class="section-subtitle reveal">O. Abayomi &amp; Associates receives clients at Emi Abata Legal Heritage Building, opposite Gateway Baptist Church, Iso Pako Road, Ibadan.</p>
-                <p class="location-sub reveal">Office consultations are available by appointment. Clients outside Ibadan may contact the firm to arrange an appropriate remote consultation.</p>
+                <p class="location-sub reveal">Office consultations are available by appointment. Clients outside Ibadan may contact the firm to arrange a suitable remote consultation.</p>
             </div>
             <div class="location-dossier reveal">
                 <div class="location-visual" role="img" aria-label="Office premises of O. Abayomi &amp; Associates">
@@ -2350,7 +2386,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
             <div class="contact-grid">
                 <div class="contact-info">
                     <h2 class="contact-title reveal">Discuss Your<br><em>Legal Matter.</em></h2>
-                    <p class="section-subtitle reveal" style="margin-bottom:26px">For legal advice, representation or assistance with a legal transaction, contact O. Abayomi &amp; Associates. Provide a brief description of your enquiry and the firm will review the information to determine the appropriate next step.</p>
+                    <p class="section-subtitle reveal" style="margin-bottom:26px">For legal advice, representation or assistance with a legal transaction, contact O. Abayomi &amp; Associates. Briefly describe the assistance you require, and the firm will review your enquiry and communicate with you.</p>
                     <div class="contact-details reveal">
                         <div class="contact-detail">
                             <span class="contact-detail-label">Telephone</span>
@@ -2392,7 +2428,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                         <div class="form-group">
                             <label class="form-label" for="fullName">Full Name</label>
                             <input class="form-input" type="text" id="fullName" name="Full Name" placeholder="Enter your full name." required autocomplete="name">
-                            <span class="form-error" id="fullNameError" aria-live="polite">Please enter your full name.</span>
+                            <span class="form-error" id="fullNameError" aria-live="polite">Please complete this field.</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="phone">Phone Number</label>
@@ -2415,28 +2451,29 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                                 <option value="Notary Services">Notary Services</option>
                                 <option value="General Enquiry">General Enquiry</option>
                             </select>
-                            <span class="form-error" id="serviceError" aria-live="polite">Please select a service.</span>
+                            <span class="form-error" id="serviceError" aria-live="polite">Please complete this field.</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="enquiry">Brief Description of Enquiry</label>
                             <textarea class="form-textarea" id="enquiry" name="Enquiry" rows="4" placeholder="Briefly describe the legal assistance you require." required></textarea>
-                            <span class="form-error" id="enquiryError" aria-live="polite">Please provide a brief description of your enquiry.</span>
+                            <span class="form-error" id="enquiryError" aria-live="polite">Please complete this field.</span>
                         </div>
                         <p class="form-privacy">
-                            <strong>Privacy Notice.</strong> Please do not submit confidential, privileged or sensitive personal information through this initial enquiry form. Further information may be requested through an appropriate channel if the firm agrees to consider your instruction.
+                            <strong>Privacy Notice.</strong> Please do not submit confidential, privileged or sensitive personal information through this initial enquiry form. If the firm agrees to consider your instruction, further information may be requested through an appropriate channel.
                         </p>
                         <button class="form-submit" type="submit">
                             Submit Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </button>
-                        <div class="form-failure" id="formFailure" role="alert">
+                        <p class="form-duplicate" id="formDuplicate" role="status" aria-live="polite" hidden>Your enquiry is being processed. Please wait before trying again.</p>
+                        <div class="form-failure" id="formFailure" role="alert" hidden>
                             <p class="form-success-title" style="color:#C3A874">We Could Not Submit Your Enquiry.</p>
-                            <p class="form-success-copy">An error occurred while submitting your enquiry. Please try again or contact the firm directly by telephone or email.</p>
+                            <p class="form-success-copy">We could not submit your enquiry. Please try again or contact the firm directly by telephone or email.</p>
                             <a class="form-success-call" href="tel:+2347039395019">Call +234 703 939 5019 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="form-success-call" href="mailto:soabayomi2013@gmail.com">Email the Firm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                         </div>
                         <div class="form-success" id="formSuccess" role="status" aria-live="polite">
                             <p class="form-success-title">Thank You for Your Enquiry.</p>
-                            <p class="form-success-copy">Your enquiry has been submitted successfully. The firm will review the information provided and respond through the contact details supplied.</p>
+                            <p class="form-success-copy">Your enquiry has been submitted successfully. The firm will review it and contact you through the details provided.</p>
                             <a class="form-success-call" href="#home">Return to Website <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </form>
@@ -2460,7 +2497,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                     <span class="footer-logo-main">O. ABAYOMI &amp; ASSOCIATES</span>
                     <span class="footer-logo-sub">Legal Practitioners</span>
                     <p class="footer-tagline">Sound Counsel. Deliberate Representation.</p>
-                    <p class="footer-tagline footer-tagline-2">Legal Practitioners, Ibadan, Oyo State, Nigeria. Providing legal advice, representation and professional services to individuals, businesses and institutions.</p>
+                    <p class="footer-tagline footer-tagline-2">Legal practitioners based in Ibadan, Oyo State, Nigeria, providing legal advice, representation and professional services to individuals, businesses and institutions.</p>
                 </div>
                 <div class="footer-col">
                     <h3 class="footer-col-title">QUICK LINKS</h3>
@@ -2494,10 +2531,10 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
             </div>
             <div class="footer-legal">
                 <p class="footer-disclaimer">
-                    <strong>Legal Disclaimer.</strong> The information provided on this website is for general informational purposes only. It does not constitute legal advice and should not be relied upon as a substitute for advice on the specific circumstances of a matter.
+                    <strong>Legal Disclaimer.</strong> The information on this website is provided for general informational purposes only. It does not constitute legal advice and should not be relied upon as a substitute for advice on the specific circumstances of a matter.
                 </p>
                 <p class="footer-disclaimer">
-                    Accessing this website or submitting an enquiry does not, by itself, establish a solicitor client relationship with O. Abayomi &amp; Associates. A professional relationship arises only upon the firm&rsquo;s acceptance of an instruction and completion of the necessary engagement arrangements.
+                    Accessing this website or submitting an enquiry does not, by itself, establish a solicitor-client relationship with O. Abayomi &amp; Associates. Such a relationship arises only upon the firm&rsquo;s acceptance of an instruction and completion of the necessary engagement arrangements.
                 </p>
             </div>
             <div class="footer-bottom">
@@ -2510,9 +2547,9 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
 
     <nav class="mobile-actions" aria-label="Quick contact">
         <a class="ma-call" href="tel:+2347039395019">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i> Call the firm
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> Call the Firm
         </a>
-        <a class="ma-wa" href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%20Solicitors%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">
+        <a class="ma-wa" href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
         </a>
     </nav>
@@ -2721,12 +2758,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
 
                 if (input.hasAttribute('required') && !input.value.trim()) {
                     isValid = false;
-                    if (input.id === 'fullName') errorMessage = 'Please enter your full name.';
-                    else if (input.id === 'phone') errorMessage = 'Please enter a valid phone number.';
-                    else if (input.id === 'email') errorMessage = 'Please enter a valid email address.';
-                    else if (input.id === 'service') errorMessage = 'Please select a service.';
-                    else if (input.id === 'enquiry') errorMessage = 'Please provide a brief description of your enquiry.';
-                    else errorMessage = 'This field is required.';
+                    errorMessage = 'Please complete this field.';
                 } else if (input.type === 'email' && input.value.trim()) {
                     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                     if (!emailPattern.test(input.value.trim())) {
@@ -2773,7 +2805,15 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
             var submitting = false;
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                if (submitting) return;
+                if (submitting) {
+                    var dup = document.getElementById('formDuplicate');
+                    if (dup) {
+                        dup.hidden = false;
+                        clearTimeout(dup._t);
+                        dup._t = setTimeout(function(){ dup.hidden = true; }, 5000);
+                    }
+                    return;
+                }
                 let allValid = true;
                 formInputs.forEach(function(input) {
                     const valid = validateField(input);
@@ -2792,7 +2832,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                 submitting = true;
                 var submitBtn = contactForm.querySelector('.form-submit');
                 var originalLabel = submitBtn ? submitBtn.innerHTML : '';
-                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Submitting Your Enquiry&hellip;'; }
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Submitting your enquiry&hellip;'; }
 
                 var payload = new FormData(contactForm);
                 var body = [];
@@ -2817,6 +2857,7 @@ html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
                     if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalLabel; }
                     var failure = document.getElementById('formFailure');
                     if (failure) {
+                        failure.hidden = false;
                         failure.classList.add('visible');
                         failure.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
