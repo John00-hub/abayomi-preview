@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>O. Abayomi & Associates | Law Firm in Ibadan, Nigeria</title>
-    <meta name="description" content="O. Abayomi & Associates is a law firm in Ibadan, Nigeria, instructed in litigation, real estate and construction law, corporate and commercial practice, arbitration and mediation, and notary services.">
+    <meta name="description" content="O. Abayomi & Associates is a Nigerian law firm in Ibadan, Oyo State, advising and representing individuals, businesses and institutions in litigation, property transactions, corporate and commercial matters, arbitration, mediation and notarial services.">
     <meta property="og:title" content="O. Abayomi & Associates | Law Firm in Ibadan, Nigeria">
-    <meta property="og:description" content="A law firm in Ibadan, Nigeria, instructed in litigation, real estate and construction law, corporate and commercial practice, arbitration and mediation, and notary services.">
+    <meta property="og:description" content="Sound Counsel. Deliberate Representation. A Nigerian law firm in Ibadan, Oyo State, advising individuals, businesses and institutions.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://john00-hub.github.io/abayomi-preview/img/hero.jpg">
     <meta property="og:url" content="https://john00-hub.github.io/abayomi-preview/">
@@ -1568,6 +1568,232 @@
 
     .location-address .address-line{display:inline}
     .location-address br{line-height:1.72}
+/* =====================================================================
+   ADDITIONS FOR THE NEW COPY
+   New blocks: practice kicker + services label, commitment strip,
+   engagement steps, form head, contact details, footer legal.
+   All built on the existing tokens, so both themes hold.
+   ===================================================================== */
+
+/* practice: small kicker above the title, and the services label */
+.practice-kicker{
+  font-family:var(--font-sans);
+  font-size:9px;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--brass);
+  margin-bottom:10px;
+}
+.practice-services-label{
+  margin:16px 0 0;
+  font-family:var(--font-sans);
+  font-size:9px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted-2);
+}
+.practice-info .practice-description + .practice-description{margin-top:12px}
+@media (max-width:600px){
+  .practice-kicker{font-size:8.5px;letter-spacing:.16em}
+}
+
+/* why: two final commitments sit under the grid as a full width strip */
+.commitment-strip{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  border-top:1px solid var(--line);
+}
+.commitment-item{
+  padding:clamp(24px,3vw,36px) clamp(20px,3vw,36px) clamp(24px,3vw,36px) 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.commitment-item + .commitment-item{
+  padding-left:clamp(20px,3vw,36px);
+  border-left:1px solid var(--line-soft);
+}
+.commitment-title{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:clamp(1.16rem,1.7vw,1.42rem);
+  line-height:1.28;letter-spacing:-.008em;
+  color:var(--ivory);margin-bottom:12px;
+}
+.commitment-copy{
+  font-size:.93rem;line-height:1.8;color:var(--muted);max-width:52ch;
+}
+@media (max-width:820px){
+  .commitment-strip{grid-template-columns:1fr}
+  .commitment-item + .commitment-item{padding-left:0;border-left:0}
+}
+
+/* engagement process: five numbered steps on the dark statement panel */
+.process .statement-body{max-width:none}
+.step-list{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  margin-top:clamp(38px,4.6vw,62px);
+  border-top:1px solid rgba(237,231,219,.16);
+}
+.step-item{
+  display:flex;flex-direction:column;gap:14px;
+  padding:clamp(20px,2.6vw,30px) clamp(14px,1.8vw,24px) clamp(22px,2.8vw,32px);
+  border-bottom:1px solid rgba(237,231,219,.10);
+}
+.step-item + .step-item{border-left:1px solid rgba(237,231,219,.10)}
+.step-num{
+  font-family:var(--font-sans);
+  font-size:9px;font-weight:600;letter-spacing:.24em;
+  color:var(--brass);
+}
+.step-title{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:clamp(1.02rem,1.4vw,1.22rem);
+  line-height:1.3;color:#F4EFE5;
+}
+.step-copy{
+  font-size:.88rem;line-height:1.76;color:rgba(246,241,231,.72);
+}
+@media (max-width:1100px){
+  .step-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step-item:nth-child(3){border-left:0}
+  .step-item:nth-child(n+3){border-top:1px solid rgba(237,231,219,.10)}
+}
+@media (max-width:600px){
+  .step-list{grid-template-columns:1fr}
+  .step-item + .step-item{border-left:0}
+  .step-item{border-top:1px solid rgba(237,231,219,.10);border-bottom:0}
+  .step-item:first-child{border-top:0}
+}
+
+/* contact: the three details, without the old copy paragraph */
+.contact-details{
+  display:flex;flex-direction:column;gap:0;
+  margin:6px 0 30px;
+  border-top:1px solid var(--line);
+}
+.contact-detail{
+  display:grid;grid-template-columns:110px minmax(0,1fr);
+  gap:16px;align-items:baseline;
+  padding:15px 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.contact-detail-label{
+  font-family:var(--font-sans);
+  font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);
+}
+.contact-detail-value{
+  font-family:var(--font-serif);
+  font-size:1.05rem;line-height:1.55;
+  color:var(--ivory);
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.contact-detail-address{font-size:.98rem;color:var(--muted)}
+@media (max-width:520px){
+  .contact-detail{grid-template-columns:1fr;gap:6px}
+}
+
+/* form: heading above the fields */
+.form-head-title{
+  font-family:var(--font-sans);
+  font-size:9px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;
+}
+.form-head-sub{
+  font-family:var(--font-serif);font-weight:400;
+  font-size:clamp(1.5rem,2.4vw,1.95rem);
+  line-height:1.2;letter-spacing:-.01em;
+  color:var(--ivory);
+  margin-bottom:clamp(22px,2.6vw,30px);
+}
+.form-privacy{
+  font-size:11px;line-height:1.72;letter-spacing:.02em;
+  color:var(--muted-2);
+  margin-top:20px;
+}
+.form-privacy strong{color:var(--muted);font-weight:600}
+
+/* footer: legal block and back to top */
+.footer-legal{
+  padding-top:clamp(26px,3vw,38px);
+  margin-top:clamp(26px,3vw,38px);
+  border-top:1px solid rgba(195,168,116,.16);
+  display:grid;gap:12px;
+  max-width:88ch;
+}
+.footer-tagline-2{margin-top:14px;font-size:11px;line-height:1.85;max-width:40ch;color:rgba(237,231,219,.44)}
+.footer-contact-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  min-height:44px;margin-top:14px;
+  font-family:var(--font-sans);
+  font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition:color .3s,border-color .3s;
+}
+.footer-contact-cta:hover{color:var(--brass-hi);border-bottom-color:var(--brass-hi)}
+.footer-top-link{
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;
+  font-family:var(--font-sans);
+  font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+  transition:color .3s;
+}
+.footer-top-link:hover{color:var(--brass-hi)}
+
+/* office hours: the note under the table */
+.hours-note{
+  margin-top:16px;
+  font-size:11px;letter-spacing:.05em;
+  color:var(--muted-2);
+}
+.hours-row-full .hours-day{font-size:10.5px}
+
+/* light theme corrections for the new blocks */
+html[data-theme="light"] .step-title{color:#171418}
+html[data-theme="light"] .step-copy{color:rgba(23,20,24,.72)}
+html[data-theme="light"] .step-list,
+html[data-theme="light"] .step-item{border-color:rgba(23,20,24,.12)}
+html[data-theme="light"] .footer-tagline-2{color:rgba(23,20,24,.50)}
+html[data-theme="light"] .footer-disclaimer{color:rgba(23,20,24,.68)}
+html[data-theme="light"] .practice-services-label{color:rgba(23,20,24,.52)}
+html[data-theme="light"] .form-privacy{color:rgba(23,20,24,.58)}
+html[data-theme="light"] .form-privacy strong{color:rgba(23,20,24,.72)}
+html[data-theme="light"] .hours-note{color:rgba(23,20,24,.58)}
+html[data-theme="light"] .contact-detail-address{color:rgba(23,20,24,.66)}
+html[data-theme="light"] .commitment-copy{color:rgba(23,20,24,.66)}
+
+
+/* detail links carry the full row as a tap target */
+@media (hover:none),(pointer:coarse){
+  .contact-detail-value{min-height:44px;display:inline-flex;align-items:center}
+  .footer-col li a{min-height:44px;display:inline-flex;align-items:center}
+}
+
+@media (hover:none),(pointer:coarse){
+  .contact-detail-value, .footer-col li a{min-height:44px;display:flex;align-items:center}
+  .location-directions, .office-map-link, .see-more{min-height:44px;display:inline-flex;align-items:center}
+}
+@media (hover:none),(pointer:coarse){ .firm-meta-value a{min-height:44px;display:inline-flex;align-items:center} }
+
+/* the process panel is a full width grid, not the two column statement layout */
+.process .container{grid-template-columns:minmax(0,1fr);gap:0}
+.process .statement-body{grid-column:1/-1}
+.step-list, .process .step-list{grid-template-columns:repeat(5,minmax(0,1fr));grid-column:1/-1}
+@media (max-width:1100px){ .step-list, .process .step-list{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .step-list, .process .step-list{grid-template-columns:1fr} }
+
+/* four counsel: keep the type comfortable */
+@media (min-width:1001px){
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1280px){
+  .team-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* third commitment runs full width, so the grid closes without a hole */
+@media (min-width:821px){
+  .why-grid .why-item:nth-child(3){grid-column:1/-1}
+  .why-grid .why-item:nth-child(3) .why-copy{max-width:88ch}
+}
+
 </style>
 <script>
 /* set the theme before the first paint, straight from the device, so there is no flash */
@@ -1606,14 +1832,14 @@
             <div class="nav-links" role="menubar">
                 <a href="#home" role="menuitem">Home</a>
                 <a href="#firm" role="menuitem">The Firm</a>
-                <a href="#practice" role="menuitem">Practice</a>
+                <a href="#practice" role="menuitem">Practice Areas</a>
                 <a href="#team" role="menuitem">Our Team</a>
                 <a href="#contact" role="menuitem">Contact</a>
             </div>
-            <a href="#contact" class="nav-cta" aria-label="Consult the Firm">
-                Consult the Firm
+            <a href="#contact" class="nav-cta" aria-label="Contact the Firm">
+                Contact the Firm
             </a>
-            <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+            <button class="nav-hamburger" id="navHamburger" aria-label="Open Menu" aria-expanded="false" aria-controls="mobileMenu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -1628,14 +1854,14 @@
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
   <div class="mobile-menu-bar">
     <span class="mm-brand">O. ABAYOMI &amp; ASSOCIATES</span>
-    <button class="mm-close" id="mobileClose" type="button" aria-label="Close menu">
-      <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>CLOSE</span>
+    <button class="mm-close" id="mobileClose" type="button" aria-label="Close navigation">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Close Menu</span>
     </button>
   </div>
         <div class="mobile-menu-links">
             <a href="#home" class="mobile-link">Home</a>
             <a href="#firm" class="mobile-link">The Firm</a>
-            <a href="#practice" class="mobile-link">Practice</a>
+            <a href="#practice" class="mobile-link">Practice Areas</a>
             <a href="#team" class="mobile-link">Our Team</a>
             <a href="#contact" class="mobile-link">Contact</a>
         </div>
@@ -1648,26 +1874,26 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="home" aria-label="O. Abayomi & Associates introduction">
         <div class="hero-media">
-            <img src="img/hero.jpg" alt="The library of the firm: leather-bound law reports, a mahogany desk and a brass reading lamp." loading="eager" fetchpriority="high">
+            <img src="img/hero.jpg" alt="Professional legal office interior." loading="eager" fetchpriority="high">
         </div>
         <div class="container hero-inner">
             <div class="hero-content">
                 <p class="hero-eyebrow reveal visible">
-                    <span class="eb-long">O. Abayomi &amp; Associates &middot; Advocates</span>
+                    <span class="eb-long">O. Abayomi &amp; Associates &middot; Legal Practitioners</span>
                     <span class="eb-short">Ibadan &middot; Nigeria</span>
                 </p>
                 <h1 class="hero-title reveal visible">
-                    Counsel,<br><em>with clarity.</em>
+                    Sound Counsel.<br><em>Deliberate Representation.</em>
                 </h1>
                 <p class="hero-copy reveal visible">
-                    O. Abayomi &amp; Associates is a law firm in Ibadan, Nigeria. Its practice covers litigation, real estate and construction, corporate and commercial work, arbitration and mediation, and notary services. Every instruction is handled by a named counsel, from the first advice to the final outcome.
+                    Based in Ibadan, Oyo State, O. Abayomi &amp; Associates is a Nigerian law firm advising and representing individuals, businesses and institutions across a range of legal matters. The firm&rsquo;s practice encompasses legal advisory, litigation, property transactions, corporate and commercial matters, arbitration, mediation and notarial services.
                 </p>
                 <div class="hero-buttons reveal visible">
                     <a href="#practice" class="btn-primary">
-                        Explore the practice <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        Explore Our Practice <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                     <a href="#contact" class="btn-secondary">
-                        Arrange a consultation
+                        Contact the Firm
                     </a>
                 </div>
             </div>
@@ -1678,40 +1904,47 @@
                 Ibadan &middot; Oyo State &middot; Nigeria
             </p>
             <div class="scroll-indicator" aria-hidden="true">
-                <span>Scroll</span>
+                <span>Scroll to Explore</span>
                 <i></i>
             </div>
         </div>
     </section>
 
     <!-- ============ THE FIRM ============ -->
-    <section class="firm" id="firm" aria-label="The Firm">
+    <section class="firm" id="firm" aria-label="About the firm">
         <div class="firm-watermark" aria-hidden="true">A</div>
         <div class="container">
-            <p class="section-label reveal">OUR FIRM</p>
-            <h2 class="section-title reveal">A practice built on<br><em>clarity and discretion.</em></h2>
-                    <p class="section-subtitle reveal">A law firm in Ibadan, instructed by individuals, business owners and institutions across Oyo State and beyond.</p>
+            <p class="section-label reveal">ABOUT O. ABAYOMI &amp; ASSOCIATES</p>
+            <h2 class="section-title reveal">A Practice Built on<br><em>Professional Responsibility.</em></h2>
+            <p class="section-subtitle reveal">O. Abayomi &amp; Associates provides advisory, transactional and dispute resolution services to individuals, businesses and institutions.</p>
             <div class="firm-grid">
                 <div class="firm-copy reveal">
                     <p>
-                        O. Abayomi &amp; Associates is a law firm based in Ibadan, Nigeria. The firm advises and represents individuals, companies and institutions in litigation, real estate and construction law, corporate and commercial practice, arbitration and mediation, and notary services. Instructions are accepted from within Oyo State, from other states of the Federation, and from clients resident abroad.
-                        <span class="see-more-body" id="firmMore">The firm handles criminal and civil litigation, matrimonial causes, land and title work, construction agreements, arbitration and mediation, and notarial attestation. Every instruction is carried by a named counsel, with the Managing Counsel reviewing the file at each stage. The firm appears in courts within Oyo State and elsewhere in Nigeria where instructed.</span>
-                        <a href="#" class="see-more" data-target="firmMore" aria-expanded="false">See more</a>
+                        The firm&rsquo;s work encompasses contentious and non contentious matters, including litigation, property transactions, corporate and commercial instructions, arbitration, mediation and notarial services.
+                        <br><br>
+                        From its office in Ibadan, the firm receives instructions from clients across Oyo State, other parts of Nigeria and persons resident abroad. Consultations and professional engagements can be arranged to accommodate clients outside its immediate geographical location.
+                        <br><br>
+                        The firm recognises that every legal instruction carries distinct circumstances, obligations and consequences. Its approach is grounded in careful consideration of the facts, applicable law and the client&rsquo;s legitimate interests.
                     </p>
                     <div class="firm-divider" aria-hidden="true"></div>
+                    <a href="#practice" class="statement-link">Explore Our Practice Areas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="firm-meta reveal reveal-delay-2">
+                    <div class="firm-meta-item">
+                        <span class="firm-meta-label">Managing Counsel</span>
+                        <span class="firm-meta-value">Olusegun Abayomi, Esq.</span>
+                    </div>
                     <div class="firm-meta-item">
                         <span class="firm-meta-label">Location</span>
                         <span class="firm-meta-value">Ibadan<br>Oyo State, Nigeria</span>
                     </div>
                     <div class="firm-meta-item">
-                        <span class="firm-meta-label">Phone</span>
-                        <span class="firm-meta-value">+234 703 939 5019</span>
+                        <span class="firm-meta-label">Telephone</span>
+                        <span class="firm-meta-value"><a href="tel:+2347039395019" style="color:inherit;text-decoration:none">+234 703 939 5019</a></span>
                     </div>
                     <div class="firm-meta-item">
-                        <span class="firm-meta-label">Managing Counsel</span>
-                        <span class="firm-meta-value">Olusegun Abayomi, Esq.</span>
+                        <span class="firm-meta-label">Email</span>
+                        <span class="firm-meta-value" style="font-size:1rem;word-break:break-word"><a href="mailto:soabayomi2013@gmail.com" style="color:inherit;text-decoration:none">soabayomi2013@gmail.com</a></span>
                     </div>
                 </div>
             </div>
@@ -1719,25 +1952,31 @@
     </section>
 
     <!-- ============ PRACTICE ============ -->
-    <section class="practice" id="practice" aria-label="Practice areas in detail">
+    <section class="practice" id="practice" aria-label="Areas of practice">
         <div class="container">
             <div class="practice-header">
-                <p class="section-label reveal">PRACTICE AREAS</p>
-                <h2 class="section-title reveal">Five areas,<br><em>clearly set out.</em></h2>
-                    <p class="section-subtitle reveal">Litigation, real estate and construction, corporate and commercial practice, arbitration and mediation, and notary services. Each is carried through from the first advice to its conclusion.</p>
+                <p class="section-label reveal">AREAS OF PRACTICE</p>
+                <h2 class="section-title reveal">Legal Services Across<br><em>Distinct Areas of Practice.</em></h2>
+                <p class="section-subtitle reveal">The firm undertakes legal instructions involving disputes, property interests, commercial relationships and formal documentation. Each matter is considered on its individual facts and the legal requirements governing it.</p>
             </div>
             <div class="practice-list" role="list">
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">01</span>
                     <div class="practice-info">
+                        <p class="practice-kicker">COURT REPRESENTATION &middot; ADVOCACY &middot; DISPUTE MANAGEMENT</p>
                         <h3 class="practice-title">Litigation</h3>
                         <p class="practice-description">
-                            The firm appears and argues for clients in criminal and civil proceedings, and in matrimonial causes. Instructions are conducted from the first letter of demand through pleadings, trial, judgment and enforcement, with the client briefed at each stage rather than only at the end.
+                            Advocacy Informed by Preparation and Legal Judgment.
                         </p>
+                        <p class="practice-description">Effective litigation requires a proper understanding of the facts, applicable law, available remedies and procedural requirements. The firm advises and represents clients in civil and criminal proceedings, as well as matrimonial causes. Its work includes the assessment of legal claims, preparation of court processes, development of case strategy, trial preparation and representation before the appropriate courts. Clients are advised on the legal position of their matters, the available courses of action and the procedural implications of each stage of proceedings.</p>
+                        <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
-                            <li>Criminal litigation</li>
                             <li>Civil litigation</li>
-                            <li>Matrimonial matters</li>
+                            <li>Criminal litigation</li>
+                            <li>Matrimonial causes</li>
+                            <li>Preparation and filing of court processes</li>
+                            <li>Trial preparation and court representation</li>
+                            <li>Post judgment proceedings and enforcement, where applicable</li>
                         </ul>
                     </div>
                     <a class="practice-arrow" href="#contact" aria-label="Enquire about Litigation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -1746,100 +1985,175 @@
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">02</span>
                     <div class="practice-info">
-                        <h3 class="practice-title">Real Estate &amp; Construction Law</h3>
+                        <p class="practice-kicker">PROPERTY TRANSACTIONS &middot; LAND INTERESTS &middot; DEVELOPMENT AGREEMENTS</p>
+                        <h3 class="practice-title">Real Estate &amp; Construction</h3>
                         <p class="practice-description">
-                            Land, title and the built environment. The firm handles acquisitions, perfection of title and Governor&rsquo;s consent, leases and tenancy, and the drafting and negotiation of construction and development agreements. Land and title disputes form a substantial part of the firm&rsquo;s civil practice, and such files are treated as urgent upon receipt.
+                            Protecting Interests in Property and Development.
                         </p>
+                        <p class="practice-description">Property transactions demand careful attention to ownership, title documentation, contractual obligations and applicable statutory requirements. The firm advises on land acquisitions, title investigation, property documentation and the perfection of interests in land, including matters involving Governor&rsquo;s Consent. Its work also extends to leases, tenancy arrangements and construction or development agreements. Where disagreements arise over ownership, occupation, contractual obligations or other property interests, the firm advises on the relevant legal position and available remedies.</p>
+                        <p class="practice-services-label">Services include:</p>
+                        <ul class="practice-sub">
+                            <li>Land acquisition and title investigation</li>
+                            <li>Verification of ownership and title documentation</li>
+                            <li>Perfection of title and Governor&rsquo;s Consent</li>
+                            <li>Leases and tenancy arrangements</li>
+                            <li>Construction and development agreements</li>
+                            <li>Property and land related disputes</li>
+                        </ul>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Real Estate and Construction Law"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Real Estate &amp;amp; Construction"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">03</span>
                     <div class="practice-info">
-                        <h3 class="practice-title">Arbitration &amp; Mediation</h3>
+                        <p class="practice-kicker">BUSINESS ESTABLISHMENT &middot; CORPORATE ADVISORY &middot; COMMERCIAL AGREEMENTS</p>
+                        <h3 class="practice-title">Corporate &amp; Commercial</h3>
                         <p class="practice-description">
-                            Structured negotiation, mediation and arbitration for parties who prefer settlement to litigation. Terms are reduced to agreements capable of enforcement, and where proceedings are already before the court, alternative dispute resolution is pursued alongside them to narrow the issues in dispute.
+                            Legal Foundations for Commercial Activity.
                         </p>
+                        <p class="practice-description">Businesses operate within a framework of corporate obligations, contractual relationships and regulatory requirements. Understanding these obligations is essential to establishing and conducting business responsibly. The firm advises businesses, founders and investors on business establishment, corporate documentation and commercial transactions. Its work includes assistance with incorporation, preparation and review of commercial agreements, corporate advisory and regulatory compliance matters. The objective is to help clients understand the legal implications of their business decisions and document their commercial relationships appropriately.</p>
+                        <p class="practice-services-label">Services include:</p>
+                        <ul class="practice-sub">
+                            <li>Business registration and incorporation</li>
+                            <li>Corporate advisory</li>
+                            <li>Drafting and review of commercial agreements</li>
+                            <li>Corporate documentation</li>
+                            <li>Regulatory advisory and compliance</li>
+                            <li>Business and transactional legal support</li>
+                        </ul>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Arbitration and Mediation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Corporate &amp;amp; Commercial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">04</span>
                     <div class="practice-info">
-                        <h3 class="practice-title">Notary Services</h3>
+                        <p class="practice-kicker">ALTERNATIVE DISPUTE RESOLUTION &middot; NEGOTIATION &middot; SETTLEMENT</p>
+                        <h3 class="practice-title">Arbitration &amp; Mediation</h3>
                         <p class="practice-description">
-                            Notarial attestation and certification of documents for use within Nigeria and abroad, including powers of attorney, affidavits, statutory declarations and instruments of protest. Appointments are attended to at the firm&rsquo;s office and, where the document requires it, at the client&rsquo;s address.
+                            Appropriate Processes for Resolving Disputes.
                         </p>
+                        <p class="practice-description">The resolution of a dispute does not always require a conventional court proceeding. Depending on the nature of the disagreement, the parties&rsquo; contractual arrangements and the applicable law, alternative dispute resolution may offer an appropriate process. The firm advises clients on arbitration and mediation, assists with negotiations and settlement arrangements, and provides legal support throughout relevant proceedings. The choice of process is guided by the circumstances of the dispute, the remedies sought and the interests of the parties concerned.</p>
+                        <p class="practice-services-label">Services include:</p>
+                        <ul class="practice-sub">
+                            <li>Arbitration related legal advice and representation</li>
+                            <li>Mediation support</li>
+                            <li>Negotiation and settlement documentation</li>
+                            <li>Review of arbitration agreements and dispute resolution clauses</li>
+                            <li>Advice on appropriate dispute resolution processes</li>
+                        </ul>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Notary Services"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Arbitration &amp;amp; Mediation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">05</span>
                     <div class="practice-info">
-                        <h3 class="practice-title">Corporate &amp; Commercial Practice</h3>
+                        <p class="practice-kicker">NOTARIAL ATTESTATION &middot; CERTIFICATION &middot; DOCUMENT EXECUTION</p>
+                        <h3 class="practice-title">Notary Services</h3>
                         <p class="practice-description">
-                            The firm advises companies, founders and investors on the legal side of doing business in Nigeria, from incorporation to the agreements that govern a company&rsquo;s operations. Work is handled end to end, and where a filing or approval lies with a regulator, the firm carries it through rather than handing it back to the client.
+                            Accuracy and Formality in Document Authentication.
                         </p>
+                        <p class="practice-description">Notarial acts serve important evidential and documentary purposes. Their proper execution requires attention to the identity of the parties, the nature of the document and the formal requirements applicable to the transaction. The firm provides notarial services involving the attestation, authentication and certification of documents, subject to applicable requirements. Requests involving documents intended for use outside Nigeria are considered with reference to the requirements of the receiving authority and relevant jurisdiction. Notarisation alone does not guarantee acceptance by every foreign authority.</p>
+                        <p class="practice-services-label">Services include:</p>
                         <ul class="practice-sub">
-                            <li>Business registration</li>
-                            <li>Regulatory advisory</li>
-                            <li>Compliance</li>
+                            <li>Powers of attorney</li>
+                            <li>Affidavits and statutory declarations</li>
+                            <li>Document attestation</li>
+                            <li>Certification of documents</li>
+                            <li>Instruments of protest</li>
+                            <li>Notarial documentation for domestic and international use, subject to applicable requirements</li>
                         </ul>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Corporate and Commercial Practice"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Notary Services"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
     </section>
 
 <!-- ============ HOW WE WORK (COBALT STATEMENT) ============ -->
-    <section class="why" id="why" aria-label="Why choose the firm">
+    <section class="why" id="why" aria-label="Our professional commitment">
         <div class="container">
             <div class="why-header">
-                <p class="section-label reveal">WHY CHOOSE US</p>
-                <h2 class="section-title reveal">Why clients<br><em>instruct the firm.</em></h2>
+                <p class="section-label reveal">OUR PROFESSIONAL COMMITMENT</p>
+                <h2 class="section-title reveal">Sound Judgment.<br><em>Accountable Legal Service.</em></h2>
+                <p class="section-subtitle reveal">The handling of a legal matter requires more than familiarity with the law. It requires professional judgment, attention to detail and a clear understanding of the responsibilities owed to the client.</p>
             </div>
             <div class="why-grid">
                 <article class="why-item reveal">
                     <span class="why-num">01</span>
-                    <h3 class="why-title">One counsel, named on your file</h3>
-                    <p class="why-copy">Every instruction is handled by a counsel with conduct of it, and that counsel is the person you call. Files do not move between departments, and nothing is handed off anonymously.</p>
+                    <h3 class="why-title">Professional Accountability</h3>
+                    <p class="why-copy">The firm places importance on the proper handling of instructions, professional oversight and accountability in the conduct of legal work.</p>
                 </article>
                 <article class="why-item reveal">
                     <span class="why-num">02</span>
-                    <h3 class="why-title">Fees agreed before work begins</h3>
-                    <p class="why-copy">The basis of the fee is put in writing before any work is done. Contentious matters are charged in stages, non-contentious work is quoted per transaction, and disbursements are disclosed in advance.</p>
+                    <h3 class="why-title">Clarity of Advice</h3>
+                    <p class="why-copy">Clients need to understand their legal position, available options and the implications of proposed action. The firm seeks to communicate legal issues in clear, practical terms.</p>
                 </article>
                 <article class="why-item reveal">
                     <span class="why-num">03</span>
-                    <h3 class="why-title">Five areas under one roof</h3>
-                    <p class="why-copy">Litigation, real estate and construction, corporate and commercial, arbitration and mediation, and notary services. A matter that crosses areas does not have to be referred out to a second firm.</p>
+                    <h3 class="why-title">Attention to Individual Circumstances</h3>
+                    <p class="why-copy">No two legal matters are identical. Advice and representation are approached with consideration of the facts, applicable law and the particular interests involved.</p>
                 </article>
-                <article class="why-item reveal">
-                    <span class="why-num">04</span>
-                    <h3 class="why-title">Counsel who appear, not just advise</h3>
-                    <p class="why-copy">The firm argues its own matters before the superior courts in criminal, civil and matrimonial causes, and carries instructions through pleadings, trial, judgment and enforcement.</p>
+            </div>
+            <div class="commitment-strip reveal">
+                <article class="commitment-item">
+                    <h3 class="commitment-title">Transparency in Engagements</h3>
+                    <p class="commitment-copy">The scope of an instruction, professional responsibilities and applicable fees should be understood before work proceeds. The firm places importance on communicating these matters clearly.</p>
                 </article>
-                <article class="why-item reveal">
-                    <span class="why-num">05</span>
-                    <h3 class="why-title">Instructions from outside Ibadan</h3>
-                    <p class="why-copy">The firm is based in Ibadan and appears in courts throughout Oyo State and in other states where a matter requires it. Clients outside Nigeria are accepted, with meetings by telephone or video.</p>
+                <article class="commitment-item">
+                    <h3 class="commitment-title">Accessible Legal Services</h3>
+                    <p class="commitment-copy">The firm receives instructions from clients within and outside Nigeria. Consultations can be arranged remotely where physical attendance is impractical.</p>
                 </article>
             </div>
         </div>
     </section>
 
-    <section class="statement" aria-label="How the firm works">
+    <section class="statement process" aria-label="The client engagement process">
         <span class="statement-mark" aria-hidden="true">&amp;</span>
         <div class="container">
-            <p class="statement-label reveal">HOW WE WORK</p>
+            <p class="statement-label reveal">THE CLIENT ENGAGEMENT PROCESS</p>
             <div class="statement-body">
-                <h2 class="statement-title reveal">Every file has one counsel with conduct of it, and one name the client can call.</h2>
-                <p class="statement-copy reveal">From first advice to pleadings, trial, judgment and enforcement, the Managing Counsel reviews the file at each stage. Nothing is handed off anonymously.</p>
-                <a class="statement-link reveal" href="#team">Meet the counsel <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <h2 class="statement-title reveal">A Clear Approach to <em>Every Instruction.</em></h2>
+                <p class="statement-copy reveal">A properly managed legal engagement begins with understanding the matter and establishing the work required.</p>
+            </div>
+            <div class="step-list">
+                <article class="step-item reveal">
+                    <span class="step-num">01</span>
+                    <div class="step-body">
+                        <h3 class="step-title">Initial Enquiry</h3>
+                        <p class="step-copy">The firm receives the client&rsquo;s enquiry and establishes the general nature of the legal issue, transaction or assistance required.</p>
+                    </div>
+                </article>
+                <article class="step-item reveal">
+                    <span class="step-num">02</span>
+                    <div class="step-body">
+                        <h3 class="step-title">Preliminary Assessment</h3>
+                        <p class="step-copy">The relevant circumstances and available information are considered to identify the legal issues involved and determine whether the firm can accept the instruction.</p>
+                    </div>
+                </article>
+                <article class="step-item reveal">
+                    <span class="step-num">03</span>
+                    <div class="step-body">
+                        <h3 class="step-title">Scope and Engagement</h3>
+                        <p class="step-copy">Where the firm agrees to undertake the matter, the scope of work, professional responsibilities, applicable fees and relevant engagement terms are communicated to the client.</p>
+                    </div>
+                </article>
+                <article class="step-item reveal">
+                    <span class="step-num">04</span>
+                    <div class="step-body">
+                        <h3 class="step-title">Legal Work and Representation</h3>
+                        <p class="step-copy">The assigned legal practitioner undertakes the agreed work, including research, documentation, advisory services, negotiations or representation, as applicable.</p>
+                    </div>
+                </article>
+                <article class="step-item reveal">
+                    <span class="step-num">05</span>
+                    <div class="step-body">
+                        <h3 class="step-title">Communication and Further Action</h3>
+                        <p class="step-copy">Material developments are communicated to the client. Where further steps become necessary, the client is advised on the relevant legal position and available options.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -1848,31 +2162,25 @@
     <section class="dispute" id="dispute" aria-label="Dispute resolution">
         <div class="container">
             <div class="dispute-header">
-                <p class="section-label reveal">Dispute resolution</p>
-                <h2 class="section-title reveal">When a dispute<br><em>needs a different path.</em></h2>
-                <p class="section-subtitle reveal">The firm acts in arbitration and mediation as alternatives to litigation, and in litigation where neither will serve.</p>
+                <p class="section-label reveal">RESOLVING LEGAL DISAGREEMENTS</p>
+                <h2 class="section-title reveal">The Process Should<br><em>Reflect the Dispute.</em></h2>
+                <p class="section-subtitle reveal">The appropriate approach to resolving a dispute depends on its subject matter, the parties involved, the remedies sought and the legal framework governing the disagreement. The firm advises clients on the available processes and provides legal support in litigation, arbitration and mediation.</p>
             </div>
             <div class="dispute-panels">
-                <div class="dispute-panel reveal" role="article">
-                    <i class="fa-solid fa-scale-balanced dispute-panel-icon" aria-hidden="true"></i>
+                <div class="dispute-panel reveal">
+                    <i class="fa-solid fa-handshake dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Mediation</h3>
-                    <p class="dispute-panel-copy">
-                        A facilitated process in which the parties work towards a mutually acceptable resolution before a neutral third party.
-                    </p>
+                    <p class="dispute-panel-copy">A facilitated process through which parties attempt to reach a mutually acceptable settlement with the assistance of a neutral third party. The firm assists clients in evaluating settlement proposals, preparing for mediation and documenting agreed terms.</p>
                 </div>
-                <div class="dispute-panel reveal reveal-delay-2" role="article">
-                    <i class="fa-solid fa-gavel dispute-panel-icon" aria-hidden="true"></i>
+                <div class="dispute-panel reveal reveal-delay-2">
+                    <i class="fa-solid fa-scale-balanced dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Arbitration</h3>
-                    <p class="dispute-panel-copy">
-                        A private process in which a neutral arbitrator hears the parties and issues an award binding upon them.
-                    </p>
+                    <p class="dispute-panel-copy">The submission of a dispute to an independent arbitrator or tribunal for determination in accordance with the parties&rsquo; agreement and applicable law. The firm advises and represents clients in arbitration related matters, including the preparation of claims, responses and supporting documentation.</p>
                 </div>
-                <div class="dispute-panel reveal" role="article">
+                <div class="dispute-panel reveal">
                     <i class="fa-solid fa-gavel dispute-panel-icon" aria-hidden="true"></i>
                     <h3 class="dispute-panel-title">Litigation</h3>
-                    <p class="dispute-panel-copy">
-                        Where settlement is not possible, the matter proceeds through the courts, from the first letter of demand to judgment and enforcement.
-                    </p>
+                    <p class="dispute-panel-copy">Where judicial determination is appropriate or necessary, litigation provides a formal process for resolving disputes through the courts. The firm advises and represents clients in the relevant proceedings, from preliminary assessment and preparation of court processes to trial and subsequent proceedings, where applicable.</p>
                 </div>
             </div>
         </div>
@@ -1900,20 +2208,19 @@
     <!-- ============ OUR TEAM ============ -->
     <section class="leadership team" id="team" aria-label="Our team">
         <div class="container">
-            <p class="section-label reveal">OUR PEOPLE</p>
-            <h2 class="section-title reveal">Our team.</h2>
-            <p class="section-subtitle reveal">The firm is built around counsel chosen for competence, and each instruction is staffed to the standard it deserves. Every file carries the name of the counsel with conduct of it, and the senior counsel who reviews it. Clients are not passed between departments: they are represented by practitioners who know the file, and who can be reached by name.</p>
+            <p class="section-label reveal">THE PEOPLE BEHIND THE PRACTICE</p>
+            <h2 class="section-title reveal">Professional Responsibility.<br><em>Defined Roles.</em></h2>
+            <p class="section-subtitle reveal">The firm&rsquo;s work is supported by legal practitioners and administrative personnel with responsibilities across client instructions, legal preparation and chambers administration.</p>
             <div class="team-grid">
-
                 <article class="team-card reveal">
                     <div class="team-portrait" aria-hidden="true"><span>OA</span></div>
                     <h3 class="team-name">Olusegun Abayomi, Esq.</h3>
                     <p class="team-role">Managing Counsel</p>
-                    <p class="team-bio">Founder and Managing Counsel. He has conduct of the firm&rsquo;s litigation and civil instructions, reviews every file at each stage, and is the counsel to whom matters are escalated.</p>
+                    <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm&rsquo;s practice. His stated areas of work encompass civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>Olusegun Abayomi is the founder and Managing Counsel of the firm. He appears before the superior courts and advises on criminal and civil claims, land and title, matrimonial causes and commercial disputes.</p>
-                        <p>He leads the firm&rsquo;s arbitration and mediation practice, and takes the first meeting with each new client personally.</p>
+                        <p>His role as Managing Counsel places him at the centre of the firm&rsquo;s professional oversight, with responsibility for maintaining attention to the legal and procedural requirements of matters entrusted to the practice.</p>
+                        <p>He provides leadership in the handling of client instructions and the direction of the firm&rsquo;s legal practice.</p>
                     </div>
                 </article>
 
@@ -1921,10 +2228,10 @@
                     <div class="team-portrait" aria-hidden="true"><span>OP</span></div>
                     <h3 class="team-name">Oladipupo Taiwo Paul, Esq.</h3>
                     <p class="team-role">Head of Chambers</p>
-                    <p class="team-bio">Responsible for the administration of the firm: client intake, records, scheduling and the day-to-day conduct of its files.</p>
+                    <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers. His role encompasses client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>Oladipupo Taiwo Paul is Head of Chambers. He is the first point of contact for a new instruction, and keeps each matter moving between counsel, court and client.</p>
+                        <p>He supports the coordination of client communications and the orderly administration of the firm&rsquo;s files.</p>
                     </div>
                 </article>
 
@@ -1932,10 +2239,10 @@
                     <div class="team-portrait" aria-hidden="true"><span>OO</span></div>
                     <h3 class="team-name">Oluwatimilehin A. Ogunrinde, Esq.</h3>
                     <p class="team-role">Associate</p>
-                    <p class="team-bio">He works on litigation and contentious instructions, from trial preparation to appearances before the courts.</p>
+                    <p class="team-bio">Oluwatimilehin A. Ogunrinde contributes to the firm&rsquo;s litigation work, including case preparation, legal documentation and the coordination of litigation schedules.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>Oluwatimilehin A. Ogunrinde works with the Managing Counsel on trial preparation and appearances, and coordinates the firm&rsquo;s litigation diary.</p>
+                        <p>His responsibilities include supporting the preparation and progression of contentious matters and assisting with the management of the firm&rsquo;s litigation diary.</p>
                     </div>
                 </article>
 
@@ -1943,47 +2250,45 @@
                     <div class="team-portrait" aria-hidden="true"><span>FO</span></div>
                     <h3 class="team-name">Feranmi Victoria Olowe</h3>
                     <p class="team-role">Associate</p>
-                    <p class="team-bio">She works in research, drafting and the preparation of files, and supports counsel on the matters in conduct.</p>
+                    <p class="team-bio">Feranmi Victoria Olowe contributes to the firm&rsquo;s legal research, drafting and preparation of client matters.</p>
                     <button class="team-more" type="button" aria-expanded="false">Read More</button>
                     <div class="team-extra" hidden>
-                        <p>Feranmi Victoria Olowe prepares the written opinions, pleadings and drafts upon which a matter rests, and keeps the authorities on a file current as it progresses. She works under the counsel with conduct of the matter.</p>
+                        <p>Her work includes the preparation of written opinions, pleadings and other legal documents, as well as the organisation of relevant legal authorities and supporting materials.</p>
                     </div>
                 </article>
-
             </div>
         </div>
     </section>
 
     <!-- ============ LOCATION & OFFICE ============ -->
 
-    <section class="location" id="location" aria-label="Location and office hours">
+    <section class="location" id="location" aria-label="Our office">
         <div class="container">
             <div class="location-header">
-                <p class="section-label reveal">OUR OFFICE</p>
-                <h2 class="location-title reveal">Ibadan,<br><em>Nigeria.</em></h2>
-                    <p class="section-subtitle reveal">The office sits opposite Gateway Baptist Church on Iso Pako Road, Ibadan, and receives clients by appointment.</p>
-                <p class="location-sub reveal">
-                    O. Abayomi & Associates is located at Emi Abata Legal Heritage Building, Ibadan.
-                </p>
+                <p class="section-label reveal">VISIT THE FIRM</p>
+                <h2 class="location-title reveal">Our Office<br><em>in Ibadan.</em></h2>
+                <p class="section-subtitle reveal">O. Abayomi &amp; Associates receives clients at Emi Abata Legal Heritage Building, opposite Gateway Baptist Church, Iso Pako Road, Ibadan.</p>
+                <p class="location-sub reveal">Office consultations are available by appointment. Clients outside Ibadan may contact the firm to arrange an appropriate remote consultation.</p>
             </div>
             <div class="location-dossier reveal">
-                <div class="location-visual" role="img" aria-label="Office building architecture in Ibadan">
-                    <img src="img/office.jpg" alt="Professional office building interior" loading="lazy">
+                <div class="location-visual" role="img" aria-label="Office premises of O. Abayomi &amp; Associates">
+                    <img src="img/office.jpg" alt="Office premises of O. Abayomi &amp; Associates." loading="lazy">
                 </div>
                 <div class="location-details">
                     <div class="location-marker">
                         <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                        IBADAN &middot; OYO STATE
+                        OFFICE ADDRESS
                     </div>
                     <address class="location-address">
-                        <strong>Emi Abata Legal Heritage Building</strong><br>
+                        <strong>O. Abayomi &amp; Associates</strong><br>
+                        Emi Abata Legal Heritage Building<br>
                         Opposite Gateway Baptist Church<br>
                         Iso Pako Road<br>
                         Ibadan, Oyo State<br>
                         Nigeria
                     </address>
                     <a class="location-directions" href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Abata+Legal+Heritage+Building%2C+Iso+Pako+Road%2C+Ibadan%2C+Oyo+State%2C+Nigeria" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> GET DIRECTIONS
+                        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> Get Directions
                     </a>
                     <div class="location-hours">
                         <h3 class="location-hours-title">OFFICE HOURS</h3>
@@ -1991,39 +2296,46 @@
                             <i class="fa-solid fa-circle" aria-hidden="true"></i>
                             <span id="hoursStatusText">CLOSED NOW</span>
                         </div>
-                        <div class="hours-row">
-                            <span class="hours-day">MONDAY TO THURSDAY</span>
-                            <span>08:00 TO 19:00</span>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Monday</span>
+                            <span>08:00 to 19:00</span>
                         </div>
-                        <div class="hours-row">
-                            <span class="hours-day">FRIDAY</span>
-                            <span>08:00 TO 17:00</span>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Tuesday</span>
+                            <span>08:00 to 19:00</span>
                         </div>
-                        <div class="hours-row">
-                            <span class="hours-day">SATURDAY</span>
-                            <span>CLOSED</span>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Wednesday</span>
+                            <span>08:00 to 19:00</span>
                         </div>
-                        <div class="hours-row">
-                            <span class="hours-day">SUNDAY</span>
-                            <span>CLOSED</span>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Thursday</span>
+                            <span>08:00 to 19:00</span>
                         </div>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Friday</span>
+                            <span>08:00 to 17:00</span>
+                        </div>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Saturday</span>
+                            <span>Closed</span>
+                        </div>
+                        <div class="hours-row hours-row-full">
+                            <span class="hours-day">Sunday</span>
+                            <span>Closed</span>
+                        </div>
+                        <p class="hours-note">Office visits are by appointment.</p>
                     </div>
                 </div>
             </div>
-
-            <!-- office map -->
             <div class="office-map reveal">
                 <div class="office-map-frame">
-                    <iframe
-                        data-oa-map
-                        title="Map showing the firm's office on Iso Pako Road, Ibadan"
-                        src="https://maps.google.com/maps?q=O.%20Abayomi%20%26%20Associates%2C%20Iso%20Pako%20Road%2C%20Ibadan&amp;z=16&amp;output=embed"
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    <iframe src="https://maps.google.com/maps?q=O.%20Abayomi%20%26%20Associates%2C%20Iso%20Pako%20Road%2C%20Ibadan&amp;z=16&amp;output=embed" title="Location of O. Abayomi &amp; Associates, Iso Pako Road, Ibadan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <div class="office-map-bar">
-                    <span class="office-map-label" data-oa-map-label>OFFICE LOCATION &middot; GOOGLE MAPS</span>
-                    <a class="office-map-link" data-oa-map-link href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Abata+Legal+Heritage+Building+Iso+Pako+Road+Ibadan" target="_blank" rel="noopener noreferrer">
-                        <span data-oa-map-link-label>Open in Google Maps</span>
+                    <span class="office-map-label">O. Abayomi &amp; Associates, Emi Abata Legal Heritage Building, Iso Pako Road, Ibadan</span>
+                    <a class="office-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Abata+Legal+Heritage+Building%2C+Iso+Pako+Road%2C+Ibadan%2C+Oyo+State%2C+Nigeria" target="_blank" rel="noopener noreferrer">
+                        Open in Google Maps
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -2032,22 +2344,34 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contact" aria-label="Contact">
+    <section class="contact" id="contact" aria-label="Contact the firm">
         <div class="container">
-            <p class="section-label reveal">CONTACT</p>
+            <p class="section-label reveal">ENQUIRIES &amp; APPOINTMENTS</p>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h2 class="contact-title reveal">Have a legal<br><em>matter to discuss?</em></h2>
-                    <p class="section-subtitle reveal" style="margin-bottom:26px">Call, message or email the firm. A first conversation about a matter costs nothing.</p>
-                    <p class="contact-copy reveal">
-                        Contact O. Abayomi &amp; Associates to enquire about any of the firm&rsquo;s practice areas.</p>
+                    <h2 class="contact-title reveal">Discuss Your<br><em>Legal Matter.</em></h2>
+                    <p class="section-subtitle reveal" style="margin-bottom:26px">For legal advice, representation or assistance with a legal transaction, contact O. Abayomi &amp; Associates. Provide a brief description of your enquiry and the firm will review the information to determine the appropriate next step.</p>
+                    <div class="contact-details reveal">
+                        <div class="contact-detail">
+                            <span class="contact-detail-label">Telephone</span>
+                            <a class="contact-detail-value" href="tel:+2347039395019">+234 703 939 5019</a>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-detail-label">Email</span>
+                            <a class="contact-detail-value contact-detail-email" href="mailto:soabayomi2013@gmail.com">soabayomi2013@gmail.com</a>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="contact-detail-label">Office</span>
+                            <span class="contact-detail-value contact-detail-address">Emi Abata Legal Heritage Building, opposite Gateway Baptist Church, Iso Pako Road, Ibadan, Oyo State, Nigeria.</span>
+                        </div>
+                    </div>
                     <div class="contact-actions reveal">
-                        <a href="mailto:soabayomi2013@gmail.com" class="contact-btn" style="margin-bottom:10px"><i class="fa-solid fa-envelope" aria-hidden="true"></i> EMAIL THE FIRM</a>
-                    <a href="tel:+2347039395019" class="contact-btn contact-btn-call" aria-label="Call +234 703 939 5019">
-                            <i class="fa-solid fa-phone" aria-hidden="true"></i> CALL +234 703 939 5019
+                        <a href="tel:+2347039395019" class="contact-btn contact-btn-call" aria-label="Call +234 703 939 5019">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i> Call the Firm
                         </a>
-                        <a href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20legal%20services." target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-whatsapp" aria-label="WhatsApp the firm">
-                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WHATSAPP THE FIRM
+                        <a href="mailto:soabayomi2013@gmail.com" class="contact-btn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email the Firm</a>
+                        <a href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry%20about%20your%20legal%20services." target="_blank" rel="noopener noreferrer" class="contact-btn contact-btn-whatsapp" aria-label="Start a WhatsApp conversation with the firm">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Start a WhatsApp Conversation
                         </a>
                     </div>
                 </div>
@@ -2055,68 +2379,67 @@
                     <div class="noscript-contact" style="display:none">
                         <p class="noscript-contact-title">Message the firm directly</p>
                         <p class="noscript-contact-copy">The enquiry form needs JavaScript. You can still reach the firm now, and a message sent this way reaches a person.</p>
-                        <a class="contact-btn" href="mailto:soabayomi2013@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> EMAIL THE FIRM</a>
-                        <a class="contact-btn" href="tel:+2347039395019" style="margin-top:10px"><i class="fa-solid fa-phone" aria-hidden="true"></i> CALL 0703 939 5019</a>
-                        <a class="contact-btn" href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" style="margin-top:10px"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WHATSAPP THE FIRM</a>
+                        <a class="contact-btn" href="mailto:soabayomi2013@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email the Firm</a>
+                        <a class="contact-btn" href="tel:+2347039395019" style="margin-top:10px"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call +234 703 939 5019</a>
+                        <a class="contact-btn" href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" style="margin-top:10px"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat with the Firm</a>
                     </div>
+                    <p class="form-head-title reveal">SEND AN ENQUIRY</p>
+                    <h3 class="form-head-sub reveal">How May We Assist You?</h3>
                     <form class="contact-form" id="contactForm" method="post" action="https://formsubmit.co/soabayomi2013@gmail.com" novalidate aria-label="Enquiry form">
                         <input type="hidden" name="_subject" value="New enquiry from the firm website">
                         <input type="hidden" name="_template" value="table">
                         <input type="hidden" name="_captcha" value="false">
-                        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="form-group">
                             <label class="form-label" for="fullName">Full Name</label>
-                            <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Your full name" required aria-required="true" autocomplete="name" aria-describedby="fullNameError">
+                            <input class="form-input" type="text" id="fullName" name="Full Name" placeholder="Enter your full name." required autocomplete="name">
                             <span class="form-error" id="fullNameError" aria-live="polite">Please enter your full name.</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="phone">Phone Number</label>
-                            <input class="form-input" type="tel" id="phone" name="phone" placeholder="Your phone number" required aria-required="true" autocomplete="tel" aria-describedby="phoneError">
+                            <input class="form-input" type="tel" id="phone" name="Phone Number" placeholder="Enter your phone number." required autocomplete="tel">
                             <span class="form-error" id="phoneError" aria-live="polite">Please enter a valid phone number.</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="email">Email Address</label>
-                            <input class="form-input" type="email" id="email" name="email" placeholder="Your email address" required aria-required="true" autocomplete="email" aria-describedby="emailError">
+                            <input class="form-input" type="email" id="email" name="Email Address" placeholder="Enter your email address." required autocomplete="email">
                             <span class="form-error" id="emailError" aria-live="polite">Please enter a valid email address.</span>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="service">Service Required</label>
-                            <select class="form-select" id="service" name="service" required aria-required="true" aria-describedby="serviceError">
-                            <option value="" disabled selected>Select a service</option>
-                            <option value="Litigation">Litigation</option>
-                            <option value="Real Estate & Construction Law">Real Estate &amp; Construction Law</option>
-                            <option value="Arbitration & Mediation">Arbitration &amp; Mediation</option>
-                            <option value="Corporate & Commercial">Corporate &amp; Commercial</option>
-                            <option value="Notary Services">Notary Services</option>
-                            <option value="Other">Other</option>
-                        </select>
+                            <select class="form-select" id="service" name="Service Required" required>
+                                <option value="" selected disabled>Select a legal service.</option>
+                                <option value="Litigation">Litigation</option>
+                                <option value="Real Estate &amp; Construction">Real Estate &amp; Construction</option>
+                                <option value="Corporate &amp; Commercial">Corporate &amp; Commercial</option>
+                                <option value="Arbitration &amp; Mediation">Arbitration &amp; Mediation</option>
+                                <option value="Notary Services">Notary Services</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                            </select>
                             <span class="form-error" id="serviceError" aria-live="polite">Please select a service.</span>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="enquiry">Brief Enquiry</label>
-                            <textarea class="form-textarea" id="enquiry" name="enquiry" placeholder="Briefly describe your enquiry" rows="4" required aria-required="true" aria-describedby="enquiryError"></textarea>
-                            <span class="form-error" id="enquiryError" aria-live="polite">Please provide a brief enquiry.</span>
+                            <label class="form-label" for="enquiry">Brief Description of Enquiry</label>
+                            <textarea class="form-textarea" id="enquiry" name="Enquiry" rows="4" placeholder="Briefly describe the legal assistance you require." required></textarea>
+                            <span class="form-error" id="enquiryError" aria-live="polite">Please provide a brief description of your enquiry.</span>
                         </div>
-                        <button type="submit" class="form-submit" aria-label="Request a consultation">
-                            REQUEST A CONSULTATION <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </button>
-                        <p class="form-disclaimer">
-                            Please avoid submitting confidential or privileged information through this initial enquiry form.
+                        <p class="form-privacy">
+                            <strong>Privacy Notice.</strong> Please do not submit confidential, privileged or sensitive personal information through this initial enquiry form. Further information may be requested through an appropriate channel if the firm agrees to consider your instruction.
                         </p>
+                        <button class="form-submit" type="submit">
+                            Submit Enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        <div class="form-failure" id="formFailure" role="alert">
+                            <p class="form-success-title" style="color:#C3A874">We Could Not Submit Your Enquiry.</p>
+                            <p class="form-success-copy">An error occurred while submitting your enquiry. Please try again or contact the firm directly by telephone or email.</p>
+                            <a class="form-success-call" href="tel:+2347039395019">Call +234 703 939 5019 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="form-success-call" href="mailto:soabayomi2013@gmail.com">Email the Firm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                            <p class="form-success-title">Thank You for Your Enquiry.</p>
+                            <p class="form-success-copy">Your enquiry has been submitted successfully. The firm will review the information provided and respond through the contact details supplied.</p>
+                            <a class="form-success-call" href="#home">Return to Website <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
                     </form>
-                    <div class="form-failure" id="formFailure" role="alert" aria-live="assertive">
-                        <p class="form-success-title" style="color:#C3A874">The enquiry did not send</p>
-                        <p class="form-success-copy">Something went wrong on the way to the firm. Nothing was lost, and nothing was sent. Please call or message directly and the matter can be opened today.</p>
-                        <a class="form-success-call" href="tel:+2347039395019">Call the firm &middot; +234 703 939 5019 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        <a class="form-success-call" href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer">Message on WhatsApp <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    </div>
-                    <div class="form-success" id="formSuccess" role="status" aria-live="polite">
-                        <p class="form-success-title">Your enquiry has been sent</p>
-                        <p class="form-success-copy">It has gone to the firm. If a matter is urgent, calling is still the fastest way to reach a counsel.</p>
-                        <a class="form-success-call" href="tel:+2347039395019">
-                            Call the firm &middot; +234 703 939 5019 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>
@@ -2135,59 +2458,51 @@
                         <text x="22" y="26.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="1.4" fill="currentColor">OA</text>
                     </svg>
                     <span class="footer-logo-main">O. ABAYOMI &amp; ASSOCIATES</span>
-                    <span class="footer-logo-sub">SOLICITORS</span>
-                    <p class="footer-tagline">Legal Practitioners &middot; Litigation &middot; Real Estate &middot; Corporate &amp; Commercial &middot; Arbitration &amp; Mediation &middot; Notary Services</p>
+                    <span class="footer-logo-sub">Legal Practitioners</span>
+                    <p class="footer-tagline">Sound Counsel. Deliberate Representation.</p>
+                    <p class="footer-tagline footer-tagline-2">Legal Practitioners, Ibadan, Oyo State, Nigeria. Providing legal advice, representation and professional services to individuals, businesses and institutions.</p>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-col-title">NAVIGATION</h3>
+                    <h3 class="footer-col-title">QUICK LINKS</h3>
                     <ul>
                         <li><a href="#home">Home</a></li>
                         <li><a href="#firm">The Firm</a></li>
-                        <li><a href="#practice">Practice</a></li>
+                        <li><a href="#practice">Practice Areas</a></li>
                         <li><a href="#team">Our Team</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-col-title">LOCATION</h3>
-                    <address>
-                        Emi Abata Legal Heritage Building<br>
-                        Iso Pako Road<br>
-                        Ibadan, Oyo State, Nigeria
-                    </address>
-                </div>
-                <div class="footer-col">
-                    <h3 class="footer-col-title">CONTACT</h3>
+                    <h3 class="footer-col-title">AREAS OF PRACTICE</h3>
                     <ul>
-                        <li><a href="tel:+2347039395019">+234 703 939 5019</a></li>
-                        <li><a href="https://wa.me/2347039395019" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-                        <li>Monday to Thursday: 08:00 to 19:00</li>
-                        <li>Friday: 08:00 to 17:00</li>
+                        <li><a href="#practice">Litigation</a></li>
+                        <li><a href="#practice">Real Estate &amp; Construction</a></li>
+                        <li><a href="#practice">Corporate &amp; Commercial</a></li>
+                        <li><a href="#practice">Arbitration &amp; Mediation</a></li>
+                        <li><a href="#practice">Notary Services</a></li>
                     </ul>
                 </div>
-            </div>
-            <div class="footer-social">
-                <span class="footer-social-label">FOLLOW THE FIRM</span>
-                <div class="footer-social-row">
-                    <a href="https://www.instagram.com/o.abayomilawfirm" target="_blank" rel="noopener noreferrer" aria-label="O. Abayomi and Associates on Instagram">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-                        <span>Instagram</span>
-                    </a>
-                    <a href="https://www.tiktok.com/@oabayomiandassociates" target="_blank" rel="noopener noreferrer" aria-label="O. Abayomi and Associates on TikTok">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A6.2 6.2 0 0 1 15.34 2h-3.1v13.02a2.6 2.6 0 1 1-1.84-2.49V9.4a5.72 5.72 0 1 0 4.94 5.66V8.9a9.3 9.3 0 0 0 5.02 1.57V7.36a6.06 6.06 0 0 1-3.76-1.54Z"/></svg>
-                        <span>TikTok</span>
-                    </a>
-                    <a href="https://wa.me/2347039395019?text=Hello%20O.%20Abayomi%20%26%20Associates%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener noreferrer" aria-label="Message the firm on WhatsApp">
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                        <span>WhatsApp</span>
-                    </a>
+                <div class="footer-col">
+                    <h3 class="footer-col-title">CONTACT INFORMATION</h3>
+                    <ul>
+                        <li><a href="tel:+2347039395019">+234 703 939 5019</a></li>
+                        <li><a href="mailto:soabayomi2013@gmail.com">soabayomi2013@gmail.com</a></li>
+                        <li>Ibadan, Oyo State, Nigeria.</li>
+                    </ul>
+                    <a href="#contact" class="footer-contact-cta">Contact the Firm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p class="footer-copyright">&copy; 2026 O. Abayomi & Associates. All rights reserved.</p>
+            <div class="footer-legal">
                 <p class="footer-disclaimer">
-                    Information presented on this website is for general informational purposes and does not constitute legal advice.
+                    <strong>Legal Disclaimer.</strong> The information provided on this website is for general informational purposes only. It does not constitute legal advice and should not be relied upon as a substitute for advice on the specific circumstances of a matter.
                 </p>
+                <p class="footer-disclaimer">
+                    Accessing this website or submitting an enquiry does not, by itself, establish a solicitor client relationship with O. Abayomi &amp; Associates. A professional relationship arises only upon the firm&rsquo;s acceptance of an instruction and completion of the necessary engagement arrangements.
+                </p>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 O. Abayomi &amp; Associates. All Rights Reserved.</p>
+                <a href="#home" class="footer-top-link">Back to Top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
@@ -2358,44 +2673,34 @@
             }
 
             // ============ OFFICE HOURS STATUS ============
-            function updateOfficeStatus() {
+            (function(){
                 const statusEl = document.getElementById('hoursStatus');
                 const statusText = document.getElementById('hoursStatusText');
-                // The office is in Ibadan. Judge opening hours in Lagos time,
-                // never in the visitor's own timezone.
-                const lagos = new Intl.DateTimeFormat('en-GB', {
-                    timeZone: 'Africa/Lagos', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
-                }).formatToParts(new Date());
-                const part = function(t){ const f = lagos.find(function(p){ return p.type === t; }); return f ? f.value : ''; };
-                const DAYS = { Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6 };
-                const day = DAYS[part('weekday')];
-                const hour = parseInt(part('hour'), 10) % 24;
-                const minute = parseInt(part('minute'), 10);
-                const timeInMinutes = hour * 60 + minute;
-                let isOpen = false;
+                if(!statusEl || !statusText) return;
 
-                if (day >= 1 && day <= 4) {
-                    // Monday - Thursday: 08:00 - 19:00
-                    isOpen = timeInMinutes >= 480 && timeInMinutes < 1140;
-                } else if (day === 5) {
-                    // Friday: 08:00 - 17:00
-                    isOpen = timeInMinutes >= 480 && timeInMinutes < 1020;
+                function updateOfficeStatus(){
+                    const now = new Date();
+                    const day = now.getDay();
+                    const timeInMinutes = now.getHours() * 60 + now.getMinutes();
+                    let isOpen = false;
+
+                    // Monday to Thursday: 08:00 to 19:00
+                    if (day >= 1 && day <= 4) {
+                        isOpen = timeInMinutes >= 480 && timeInMinutes < 1140;
+                    // Friday: 08:00 to 17:00
+                    } else if (day === 5) {
+                        isOpen = timeInMinutes >= 480 && timeInMinutes < 1020;
+                    }
+                    // Saturday and Sunday: closed
+
+                    statusEl.classList.toggle('open', isOpen);
+                    statusEl.classList.toggle('closed', !isOpen);
+                    statusText.textContent = isOpen ? 'OPEN NOW' : 'CLOSED NOW';
                 }
-                // Saturday (6) and Sunday (0): closed
 
-                if (isOpen) {
-                    statusEl.classList.remove('closed');
-                    statusEl.classList.add('open');
-                    statusText.textContent = 'OPEN NOW';
-                } else {
-                    statusEl.classList.remove('open');
-                    statusEl.classList.add('closed');
-                    statusText.textContent = 'CLOSED NOW';
-                }
-            }
-
-            updateOfficeStatus();
-            setInterval(updateOfficeStatus, 60000);
+                updateOfficeStatus();
+                setInterval(updateOfficeStatus, 60000);
+            })();
 
             // ============ FORM VALIDATION ============
             const contactForm = document.getElementById('contactForm');
@@ -2420,7 +2725,7 @@
                     else if (input.id === 'phone') errorMessage = 'Please enter a valid phone number.';
                     else if (input.id === 'email') errorMessage = 'Please enter a valid email address.';
                     else if (input.id === 'service') errorMessage = 'Please select a service.';
-                    else if (input.id === 'enquiry') errorMessage = 'Please provide a brief enquiry.';
+                    else if (input.id === 'enquiry') errorMessage = 'Please provide a brief description of your enquiry.';
                     else errorMessage = 'This field is required.';
                 } else if (input.type === 'email' && input.value.trim()) {
                     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -2465,8 +2770,10 @@
                 }
             });
 
+            var submitting = false;
             contactForm.addEventListener('submit', function(e) {
                 e.preventDefault();
+                if (submitting) return;
                 let allValid = true;
                 formInputs.forEach(function(input) {
                     const valid = validateField(input);
@@ -2482,9 +2789,10 @@
                 }
 
                 // Real delivery attempt, never a fake success
+                submitting = true;
                 var submitBtn = contactForm.querySelector('.form-submit');
                 var originalLabel = submitBtn ? submitBtn.innerHTML : '';
-                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'SENDING&hellip;'; }
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Submitting Your Enquiry&hellip;'; }
 
                 var payload = new FormData(contactForm);
                 var body = [];
@@ -2505,6 +2813,7 @@
                     formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 })
                 .catch(function() {
+                    submitting = false;
                     if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalLabel; }
                     var failure = document.getElementById('formFailure');
                     if (failure) {
