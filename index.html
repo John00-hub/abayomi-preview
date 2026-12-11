@@ -1022,6 +1022,18 @@
       object-fit:cover;object-position:50% 12%;
       filter:contrast(1.02) saturate(1.04);
     }
+    /* the cut out portraits carry their own background, so the frame stays quiet */
+    .team-portrait.has-photo{
+      background:
+        radial-gradient(120% 90% at 50% 100%, rgba(195,168,116,.10), transparent 62%);
+      border-color:rgba(195,168,116,.22);
+      box-shadow:none;
+    }
+    .team-portrait.has-photo img{object-position:50% 8%}
+    html[data-theme="light"] .team-portrait.has-photo{
+      background:radial-gradient(120% 90% at 50% 100%, rgba(110,31,43,.055), transparent 62%);
+      border-color:rgba(110,31,43,.16);
+    }
     .team-portrait span{
       font-family:var(--font-serif);
       font-size:clamp(2rem,3.4vw,2.7rem);
@@ -1329,6 +1341,11 @@
       font-size:11.5px;line-height:1.9;letter-spacing:.04em;
       color:rgba(237,231,219,.52);
       max-width:34ch;
+    }
+    .footer-tagline + .footer-tagline{
+      margin-top:16px;padding-top:16px;
+      border-top:1px solid rgba(195,168,116,.14);
+      color:rgba(237,231,219,.44);
     }
     .footer-col-title{
       font-size:8.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
@@ -1801,6 +1818,122 @@
       animation:teamOpen .45s ease both}
     .team-extra[hidden]{display:none}
     @keyframes teamOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    /* =====================================================================
+       ROUND 6: folded process, smaller privacy note, legal block, wordmark
+       ===================================================================== */
+
+    /* ---- the engagement process: one line, then See more ---- */
+    .process-toggle{
+      grid-column:2;
+      display:inline-flex;align-items:center;gap:10px;
+      justify-self:start;
+      margin-top:30px;padding:12px 0;min-height:44px;
+      background:none;border:0;border-bottom:1px solid rgba(237,231,219,.34);
+      font-family:var(--font-sans);font-size:9.5px;font-weight:600;
+      letter-spacing:.22em;text-transform:uppercase;
+      color:#F8F4EC;cursor:pointer;
+      transition:border-color .4s,gap .4s;
+    }
+    .process-toggle:hover{border-color:#F8F4EC;gap:14px}
+    .process-toggle-mark{
+      display:inline-block;font-size:15px;line-height:1;
+      transition:transform .4s var(--ease);
+    }
+    .process-toggle{border-bottom-color:rgba(228,203,162,.55)}
+    .process-toggle[aria-expanded="true"] .process-toggle-mark{transform:rotate(45deg)}
+
+    .process-steps{
+      grid-column:1 / -1;
+      margin-top:clamp(30px,3.6vw,46px);
+      padding-top:clamp(26px,3vw,38px);
+      border-top:1px solid rgba(237,231,219,.14);
+    }
+    .process-steps[hidden]{display:none}
+    .step-list{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:clamp(26px,3vw,40px) clamp(24px,3vw,48px);
+      margin:0;
+    }
+    .step-item{display:flex;gap:13px;align-items:flex-start}
+    .step-num{
+      flex:none;min-width:1.9em;
+      font-family:var(--font-serif);font-size:.98rem;line-height:1.5;
+      color:#E4CBA2;
+    }
+    .step-body{min-width:0}
+    .step-title{
+      font-family:var(--font-serif);font-weight:400;
+      font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.3;
+      color:#F8F4EC;margin:0 0 8px;
+    }
+    .step-copy{
+      font-size:.88rem;line-height:1.7;
+      color:rgba(246,241,231,.68);margin:0;max-width:44ch;
+    }
+    .process-steps.open .step-item{animation:stepIn .5s var(--ease) both}
+    .process-steps.open .step-item:nth-child(2){animation-delay:.05s}
+    .process-steps.open .step-item:nth-child(3){animation-delay:.1s}
+    .process-steps.open .step-item:nth-child(4){animation-delay:.15s}
+    .process-steps.open .step-item:nth-child(5){animation-delay:.2s}
+    @keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @media (max-width:900px){
+      .process-toggle{grid-column:1 / -1}
+      .step-list{grid-template-columns:1fr 1fr;gap:24px 22px}
+    }
+    @media (max-width:600px){
+      .step-list{grid-template-columns:1fr;gap:22px}
+      .step-copy{max-width:none}
+    }
+
+    /* ---- privacy notice, smaller and quieter ---- */
+    .form-privacy{
+      margin:20px 0 0;
+      font-size:10.5px;line-height:1.62;letter-spacing:.01em;
+      color:rgba(237,231,219,.56);
+      max-width:62ch;
+    }
+    .form-privacy strong{
+      display:block;
+      font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      font-size:8.5px;color:rgba(237,231,219,.72);margin-bottom:5px;
+    }
+    html[data-theme="light"] .form-privacy{color:rgba(40,30,26,.72)}
+    html[data-theme="light"] .form-privacy strong{color:rgba(40,30,26,.86)}
+
+    /* ---- legal disclaimer: its own block, with air around it ---- */
+    .footer-legal{
+      margin-top:clamp(40px,4.6vw,60px);
+      padding-top:clamp(26px,3vw,36px);
+      border-top:1px solid rgba(195,168,116,.18);
+      display:grid;gap:14px;
+    }
+    .footer-legal .footer-disclaimer{
+      margin:0;max-width:86ch;
+      font-size:11.5px;line-height:1.9;letter-spacing:.015em;
+      color:rgba(237,231,219,.70);
+    }
+    .footer-legal .footer-disclaimer strong{
+      display:block;
+      font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      font-size:8.5px;color:rgba(195,168,116,.92);margin-bottom:7px;
+    }
+    .footer-legal + .footer-bottom{margin-top:clamp(26px,3vw,38px)}
+    @media (max-width:600px){
+      .footer-legal{gap:16px}
+      .footer-legal .footer-disclaimer{font-size:11px;line-height:1.85}
+    }
+
+    /* ---- wordmark: air between the firm name and the line beneath ---- */
+    .nav-wordmark{gap:7px}
+    .nav-logo-main{letter-spacing:.21em;margin-right:-.21em}
+    .nav-logo-sub{letter-spacing:.38em;margin-right:-.38em}
+    .footer-logo-main{letter-spacing:.025em}
+    .footer-logo-sub{letter-spacing:.38em;margin-right:-.38em;margin-bottom:24px}
+    @media (max-width:600px){
+      .nav-wordmark{gap:5px}
+      .nav-logo-main{font-size:9.5px;letter-spacing:.13em;margin-right:-.13em}
+      .nav-logo-sub{font-size:6.5px;letter-spacing:.24em;margin-right:-.24em}
+    }
 </style>
 <script>
 /* set the theme before the first paint, straight from the device, so there is no flash */
@@ -2126,42 +2259,47 @@
                 <h2 class="statement-title reveal">A Clear Approach to <em>Every Instruction.</em></h2>
                 <p class="statement-copy reveal">Every engagement begins with understanding the matter and establishing the work required.</p>
             </div>
+            <button class="process-toggle" type="button" id="processToggle" aria-expanded="false" aria-controls="processSteps">
+                <span class="process-toggle-word">See more</span><span class="process-toggle-mark" aria-hidden="true">+</span>
+            </button>
+            <div class="process-steps" id="processSteps" hidden>
             <div class="step-list">
-                <article class="step-item reveal">
+                <article class="step-item">
                     <span class="step-num">01</span>
                     <div class="step-body">
                         <h3 class="step-title">Initial Enquiry</h3>
                         <p class="step-copy">The firm receives the enquiry and obtains an overview of the legal issue, transaction or assistance required.</p>
                     </div>
                 </article>
-                <article class="step-item reveal">
+                <article class="step-item">
                     <span class="step-num">02</span>
                     <div class="step-body">
                         <h3 class="step-title">Preliminary Assessment</h3>
                         <p class="step-copy">The information provided is considered to identify the relevant legal issues and determine whether the firm is able to assist.</p>
                     </div>
                 </article>
-                <article class="step-item reveal">
+                <article class="step-item">
                     <span class="step-num">03</span>
                     <div class="step-body">
                         <h3 class="step-title">Scope and Engagement</h3>
                         <p class="step-copy">Where the firm accepts the instruction, the scope of work, professional responsibilities, applicable fees and engagement terms are communicated.</p>
                     </div>
                 </article>
-                <article class="step-item reveal">
+                <article class="step-item">
                     <span class="step-num">04</span>
                     <div class="step-body">
                         <h3 class="step-title">Legal Work and Representation</h3>
                         <p class="step-copy">The assigned legal practitioner undertakes the agreed work, which may include research, documentation, advisory services, negotiations or representation.</p>
                     </div>
                 </article>
-                <article class="step-item reveal">
+                <article class="step-item">
                     <span class="step-num">05</span>
                     <div class="step-body">
                         <h3 class="step-title">Communication and Further Action</h3>
                         <p class="step-copy">Relevant developments are communicated to the client, together with advice on any further steps that may be required.</p>
                     </div>
                 </article>
+            </div>
             </div>
         </div>
     </section>
@@ -2221,7 +2359,7 @@
             <p class="section-subtitle reveal">The firm&rsquo;s work is supported by legal practitioners and administrative personnel with responsibilities across client instructions, legal preparation and chambers administration.</p>
             <div class="team-grid">
                 <article class="team-card reveal">
-                    <div class="team-portrait"><span>OA</span></div>
+                    <div class="team-portrait has-photo"><img src="img/team-abayomi.png" alt="Olusegun Abayomi, Esq., Managing Counsel at O. Abayomi &amp; Associates" width="700" height="875" loading="lazy" decoding="async"></div>
                     <div class="team-head">
                         <h3 class="team-name">Olusegun Abayomi, Esq.</h3>
                         <p class="team-role">Managing Counsel</p>
@@ -2233,7 +2371,7 @@
                     </div>
                 </article>
                 <article class="team-card reveal">
-                    <div class="team-portrait has-photo"><img src="img/team-oladipupo.jpg" alt="Oladipupo Taiwo Paul, Esq., Head of Chambers" loading="lazy" width="700" height="875"></div>
+                    <div class="team-portrait"><span>OP</span></div>
                     <div class="team-head">
                         <h3 class="team-name">Oladipupo Taiwo Paul, Esq.</h3>
                         <p class="team-role">Head of Chambers</p>
@@ -2436,12 +2574,7 @@
                             <span class="form-error" id="phoneError" aria-live="polite">Please enter a valid phone number.</span>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="email">Email Address</label>
-                            <input class="form-input" type="email" id="email" name="Email Address" placeholder="Enter your email address." required autocomplete="email">
-                            <span class="form-error" id="emailError" aria-live="polite">Please enter a valid email address.</span>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="service">Service Required</label>
+                            <label class="form-label" for="service">Legal Service</label>
                             <select class="form-select" id="service" name="Service Required" required>
                                 <option value="" selected disabled>Select a legal service.</option>
                                 <option value="Litigation">Litigation</option>
@@ -2495,7 +2628,7 @@
                         <text x="22" y="26.6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="1.4" fill="currentColor">OA</text>
                     </svg>
                     <span class="footer-logo-main">O. ABAYOMI &amp; ASSOCIATES</span>
-                    <span class="footer-logo-sub">Legal Practitioners</span>
+                    <span class="footer-logo-sub">Barristers &amp; Solicitors</span>
                     <p class="footer-tagline">Sound Counsel. Deliberate Representation.</p>
                     <p class="footer-tagline footer-tagline-2">Legal practitioners based in Ibadan, Oyo State, Nigeria, providing legal advice, representation and professional services to individuals, businesses and institutions.</p>
                 </div>
@@ -2948,6 +3081,29 @@ document.querySelectorAll('.see-more').forEach(function(a){
       if(card) card.classList.toggle('open', !open);
       if(extra) extra.hidden = open;
     });
+  });
+})();
+</script>
+
+<script>
+/* The engagement process stays folded to a single line until it is asked for */
+(function(){
+  var btn = document.getElementById('processToggle');
+  var box = document.getElementById('processSteps');
+  if(!btn || !box) return;
+  btn.addEventListener('click', function(){
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    var word = btn.querySelector('.process-toggle-word');
+    if(word) word.textContent = open ? 'See more' : 'See less';
+    if(open){
+      box.hidden = true;
+      box.classList.remove('open');
+    } else {
+      box.hidden = false;
+      box.classList.add('open');
+      try{ box.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+    }
   });
 })();
 </script>
