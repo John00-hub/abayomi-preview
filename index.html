@@ -1786,49 +1786,6 @@
     .footer-col li a{ display:inline-flex; align-items:center; min-height:44px; }
     .mobile-menu-links a{ padding-block:10px !important; }
 
-
-    /* engagement process: five numbered steps on the dark statement panel
-       (restored: these rules were removed by accident in b133593, which left
-       the section rendering as a plain unstyled stack of text on mobile) */
-    .process .statement-body{max-width:none}
-    .step-list{
-      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-      margin-top:clamp(38px,4.6vw,62px);
-      border-top:1px solid rgba(237,231,219,.16);
-      grid-column:1/-1;
-    }
-    .step-item{
-      display:flex;flex-direction:column;gap:14px;
-      padding:clamp(20px,2.6vw,30px) clamp(14px,1.8vw,24px) clamp(22px,2.8vw,32px);
-      border-bottom:1px solid rgba(237,231,219,.10);
-    }
-    .step-item + .step-item{border-left:1px solid rgba(237,231,219,.10)}
-    .step-num{
-      font-family:var(--font-sans);
-      font-size:9px;font-weight:600;letter-spacing:.24em;
-      color:var(--brass);
-    }
-    .step-title{
-      font-family:var(--font-serif);font-weight:400;
-      font-size:clamp(1.02rem,1.4vw,1.22rem);
-      line-height:1.3;color:#F4EFE5;
-    }
-    .step-copy{
-      font-size:.88rem;line-height:1.76;color:rgba(246,241,231,.72);
-    }
-    @media (max-width:1100px){
-      .step-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .step-item:nth-child(3){border-left:0}
-      .step-item:nth-child(n+3){border-top:1px solid rgba(237,231,219,.10)}
-    }
-    @media (max-width:600px){
-      .step-list{grid-template-columns:1fr}
-      .step-item + .step-item{border-left:0}
-      .step-item{border-top:1px solid rgba(237,231,219,.10);border-bottom:0}
-      .step-item:first-child{border-top:0}
-    }
-    /* the engagement band stays wine-dark in both themes, so the step text stays light */
-
     /* Read more, and the paragraph it opens */
     .team-more{
       align-self:flex-start;margin-top:18px;padding:10px 0;min-height:44px;
@@ -2264,27 +2221,25 @@
             <p class="section-subtitle reveal">The firm&rsquo;s work is supported by legal practitioners and administrative personnel with responsibilities across client instructions, legal preparation and chambers administration.</p>
             <div class="team-grid">
                 <article class="team-card reveal">
-                    <div class="team-portrait has-photo"><img src="img/team-olusegun.jpg" alt="Olusegun Abayomi, Esq., Managing Counsel of O. Abayomi &amp; Associates" width="700" height="875" loading="lazy" decoding="async"></div>
+                    <div class="team-portrait"><span>OA</span></div>
                     <div class="team-head">
                         <h3 class="team-name">Olusegun Abayomi, Esq.</h3>
                         <p class="team-role">Managing Counsel</p>
-                        <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-olusegun">See More</button>
-                        <div class="team-extra" id="bio-olusegun" hidden>
-                            <p>His practice includes civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
+                        <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm. His practice includes civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>He provides leadership in the handling of client instructions and the direction of the firm&rsquo;s legal practice.</p>
                         </div>
                     </div>
                 </article>
                 <article class="team-card reveal">
-                    <div class="team-portrait"><span>OP</span></div>
+                    <div class="team-portrait has-photo"><img src="img/team-oladipupo.jpg" alt="Oladipupo Taiwo Paul, Esq., Head of Chambers" loading="lazy" width="700" height="875"></div>
                     <div class="team-head">
                         <h3 class="team-name">Oladipupo Taiwo Paul, Esq.</h3>
                         <p class="team-role">Head of Chambers</p>
-                        <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-oladipupo">See More</button>
-                        <div class="team-extra" id="bio-oladipupo" hidden>
-                            <p>His role includes client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
+                        <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers. His role includes client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>He is the first point of contact for a new instruction, and keeps affairs between counsel, court and client in order.</p>
                         </div>
                     </div>
@@ -2295,8 +2250,8 @@
                         <h3 class="team-name">Comfort U. Charles, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Comfort U. Charles, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-comfort">See More</button>
-                        <div class="team-extra" id="bio-comfort" hidden>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>Her work at the firm runs alongside the counsel conducting each matter.</p>
                         </div>
                     </div>
@@ -2307,8 +2262,8 @@
                         <h3 class="team-name">Abiodun Adegoke, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Abiodun Adegoke, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-abiodun">See More</button>
-                        <div class="team-extra" id="bio-abiodun" hidden>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>His work at the firm runs alongside the counsel conducting each matter.</p>
                         </div>
                     </div>
@@ -2319,8 +2274,8 @@
                         <h3 class="team-name">Oluwatimilehin A. Ogunrinde, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Oluwatimilehin A. Ogunrinde contributes to the firm&rsquo;s litigation work, including case preparation, legal documentation and the coordination of litigation schedules.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-ogunrinde">See More</button>
-                        <div class="team-extra" id="bio-ogunrinde" hidden>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>His responsibilities include supporting the preparation and progression of contentious matters and assisting with the management of the firm&rsquo;s litigation diary.</p>
                         </div>
                     </div>
@@ -2331,8 +2286,8 @@
                         <h3 class="team-name">Feranmi Victoria Olowe</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Feranmi Victoria Olowe contributes to the firm&rsquo;s legal research, drafting and preparation of client matters.</p>
-                        <button class="team-more" type="button" aria-expanded="false" aria-controls="bio-feranmi">See More</button>
-                        <div class="team-extra" id="bio-feranmi" hidden>
+                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <div class="team-extra" hidden>
                             <p>Her work includes the preparation of written opinions, pleadings and other legal documents, as well as the organisation of relevant legal authorities and supporting materials.</p>
                         </div>
                     </div>
@@ -2981,14 +2936,14 @@ document.querySelectorAll('.see-more').forEach(function(a){
 </script>
 
 <script>
-/* See More on team cards */
+/* Read More on team cards */
 (function(){
   document.querySelectorAll('.team-more').forEach(function(btn){
     btn.addEventListener('click', function(){
       var open = btn.getAttribute('aria-expanded') === 'true';
       var extra = btn.parentElement.querySelector('.team-extra');
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      btn.textContent = open ? 'See More' : 'See Less';
+      btn.textContent = open ? 'Read More' : 'Read Less';
       var card = btn.closest('.team-card');
       if(card) card.classList.toggle('open', !open);
       if(extra) extra.hidden = open;
