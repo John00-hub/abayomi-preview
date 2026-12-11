@@ -1934,6 +1934,19 @@
       .nav-logo-main{font-size:9.5px;letter-spacing:.13em;margin-right:-.13em}
       .nav-logo-sub{font-size:6.5px;letter-spacing:.24em;margin-right:-.24em}
     }
+
+    /* ---- team biography: a short stand in, with See more beneath it ---- */
+    .team-card:not(.open) .team-bio{
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .team-card:not(.open) .team-extra{display:none}
+    .team-card.open .team-bio{display:block}
+    @media (max-width:759px){
+      .team-card:not(.open) .team-bio{-webkit-line-clamp:3}
+    }
 </style>
 <script>
 /* set the theme before the first paint, straight from the device, so there is no flash */
@@ -2364,7 +2377,7 @@
                         <h3 class="team-name">Olusegun Abayomi, Esq.</h3>
                         <p class="team-role">Managing Counsel</p>
                         <p class="team-bio">Olusegun Abayomi leads O. Abayomi &amp; Associates and is responsible for the management and professional direction of the firm. His practice includes civil and criminal litigation, land and title matters, matrimonial causes and commercial disputes.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>He provides leadership in the handling of client instructions and the direction of the firm&rsquo;s legal practice.</p>
                         </div>
@@ -2376,7 +2389,7 @@
                         <h3 class="team-name">Oladipupo Taiwo Paul, Esq.</h3>
                         <p class="team-role">Head of Chambers</p>
                         <p class="team-bio">Oladipupo Taiwo Paul is responsible for the administrative coordination of the chambers. His role includes client intake, records management, scheduling and the organisation of administrative processes associated with the firm&rsquo;s operations.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>He is the first point of contact for a new instruction, and keeps affairs between counsel, court and client in order.</p>
                         </div>
@@ -2388,7 +2401,7 @@
                         <h3 class="team-name">Comfort U. Charles, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Comfort U. Charles, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>Her work at the firm runs alongside the counsel conducting each matter.</p>
                         </div>
@@ -2400,7 +2413,7 @@
                         <h3 class="team-name">Abiodun Adegoke, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Abiodun Adegoke, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>His work at the firm runs alongside the counsel conducting each matter.</p>
                         </div>
@@ -2412,7 +2425,7 @@
                         <h3 class="team-name">Oluwatimilehin A. Ogunrinde, Esq.</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Oluwatimilehin A. Ogunrinde contributes to the firm&rsquo;s litigation work, including case preparation, legal documentation and the coordination of litigation schedules.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>His responsibilities include supporting the preparation and progression of contentious matters and assisting with the management of the firm&rsquo;s litigation diary.</p>
                         </div>
@@ -2424,7 +2437,7 @@
                         <h3 class="team-name">Feranmi Victoria Olowe</h3>
                         <p class="team-role">Associate</p>
                         <p class="team-bio">Feranmi Victoria Olowe contributes to the firm&rsquo;s legal research, drafting and preparation of client matters.</p>
-                        <button class="team-more" type="button" aria-expanded="false">Read More</button>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
                         <div class="team-extra" hidden>
                             <p>Her work includes the preparation of written opinions, pleadings and other legal documents, as well as the organisation of relevant legal authorities and supporting materials.</p>
                         </div>
@@ -3076,7 +3089,7 @@ document.querySelectorAll('.see-more').forEach(function(a){
       var open = btn.getAttribute('aria-expanded') === 'true';
       var extra = btn.parentElement.querySelector('.team-extra');
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-      btn.textContent = open ? 'Read More' : 'Read Less';
+      btn.textContent = open ? 'See more' : 'See less';
       var card = btn.closest('.team-card');
       if(card) card.classList.toggle('open', !open);
       if(extra) extra.hidden = open;
