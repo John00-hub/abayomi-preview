@@ -701,8 +701,31 @@
       color:var(--gold);
       padding-top:12px;
     }
+    .practice-services-label{
+      font-family:var(--font-sans);
+      font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--brass);opacity:.9;
+      margin-top:24px;line-height:1.8;
+    }
+    html[data-theme="light"] .practice-services-label{color:#6A1B27}
+    .practice-more{margin-top:4px}
+    .practice-more[hidden]{display:none}
+    .practice-more-btn{
+      margin-top:20px;padding:10px 0;
+      background:none;border:0;border-bottom:1px solid var(--line);
+      font-family:var(--font-sans);
+      font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+      color:var(--brass);cursor:pointer;min-height:44px;
+      display:inline-flex;align-items:center;gap:8px;
+      transition:color .3s,border-color .3s,gap .3s;
+    }
+    .practice-more-btn:hover{color:var(--brass-hi);border-color:var(--brass-hi);gap:12px}
+    .practice-more-btn::after{content:'\2192';font-size:11px;letter-spacing:0;transition:transform .35s}
+    .practice-more-btn[aria-expanded="true"]::after{transform:rotate(90deg)}
+    html[data-theme="light"] .practice-more-btn{color:#6A1B27}
     .practice-info{max-width:64ch}
     .practice-title{
+      margin-top:4px;
       font-family:var(--font-serif);
       font-size:clamp(1.5rem,2.4vw,2.05rem);
       font-weight:400;line-height:1.16;letter-spacing:-.008em;
@@ -2117,108 +2140,98 @@
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">01</span>
                     <div class="practice-info">
-                        <p class="practice-kicker">COURT REPRESENTATION &middot; ADVOCACY &middot; DISPUTE MANAGEMENT</p>
-                        <h3 class="practice-title">Litigation</h3>
+                        <h3 class="practice-title">Dispute Resolution</h3>
                         <p class="practice-description">
-                            Advocacy, Preparation and Representation.
+                            Settling disagreements without going to court wherever that is possible, and going to court where it is not.
                         </p>
-                        <p class="practice-description">The firm advises and represents clients in civil and criminal proceedings, including matrimonial causes. Its work includes assessing claims, preparing court processes, advising on case strategy and representing clients in proceedings before the appropriate courts.</p>
-                        <p class="practice-services-label">Services include:</p>
-                        <ul class="practice-sub">
-                            <li>Civil litigation</li>
-                            <li>Criminal litigation</li>
-                            <li>Matrimonial causes</li>
-                            <li>Preparation and filing of court processes</li>
-                            <li>Trial preparation and court representation</li>
-                            <li>Post judgment proceedings and enforcement, where applicable</li>
-                        </ul>
+                        <div class="practice-more" hidden>
+                            <p class="practice-description">The firm advises and represents clients through the process that suits the dispute: negotiation and settlement, mediation before a neutral third party, arbitration under the parties&rsquo; agreement, or proceedings in the appropriate court. Instructions range from civil and criminal proceedings, including matrimonial causes, to arbitration-related claims, responses and applications for enforcement. The work includes assessing the claim, advising on the route, preparing the processes and representing the client to judgment and after it.</p>
+                            <p class="practice-services-label">Services include:</p>
+                            <ul class="practice-sub">
+                                <li>Negotiation and settlement</li>
+                                <li>Mediation</li>
+                                <li>Arbitration and arbitration-related proceedings</li>
+                                <li>Civil litigation</li>
+                                <li>Criminal litigation</li>
+                                <li>Matrimonial causes</li>
+                                <li>Preparation and filing of court processes</li>
+                                <li>Trial preparation and court representation</li>
+                                <li>Post judgment proceedings and enforcement, where applicable</li>
+                            </ul>
+                        </div>
+                        <button class="practice-more-btn" type="button" aria-expanded="false">See more</button>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Litigation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Dispute Resolution"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">02</span>
                     <div class="practice-info">
-                        <p class="practice-kicker">PROPERTY TRANSACTIONS &middot; LAND INTERESTS &middot; DEVELOPMENT AGREEMENTS</p>
                         <h3 class="practice-title">Real Estate &amp; Construction</h3>
                         <p class="practice-description">
-                            Property Transactions and Development Matters.
+                            Property transactions and development matters, from checking title to completing the documents.
                         </p>
-                        <p class="practice-description">The firm advises on land acquisitions, title investigation, property documentation and the perfection of interests in land, including matters involving Governor&rsquo;s Consent. It also assists with leases, tenancy arrangements and construction or development agreements, as well as disputes involving property interests.</p>
-                        <p class="practice-services-label">Services include:</p>
-                        <ul class="practice-sub">
-                            <li>Land acquisition and title investigation</li>
-                            <li>Verification of ownership and title documentation</li>
-                            <li>Title perfection and Governor&rsquo;s Consent</li>
-                            <li>Leases and tenancy arrangements</li>
-                            <li>Construction and development agreements</li>
-                            <li>Property and land-related disputes</li>
-                        </ul>
+                        <div class="practice-more" hidden>
+                            <p class="practice-description">The firm advises on land acquisitions, title investigation, property documentation and the perfection of interests in land, including matters involving Governor&rsquo;s Consent. It also assists with leases, tenancy arrangements and construction or development agreements, as well as disputes involving property interests.</p>
+                            <p class="practice-services-label">Services include:</p>
+                            <ul class="practice-sub">
+                                <li>Land acquisition and title investigation</li>
+                                <li>Verification of ownership and title documentation</li>
+                                <li>Title perfection and Governor&rsquo;s Consent</li>
+                                <li>Leases and tenancy arrangements</li>
+                                <li>Construction and development agreements</li>
+                                <li>Property and land-related disputes</li>
+                            </ul>
+                        </div>
+                        <button class="practice-more-btn" type="button" aria-expanded="false">See more</button>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Real Estate &amp;amp; Construction"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Real Estate and Construction"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">03</span>
                     <div class="practice-info">
-                        <p class="practice-kicker">BUSINESS ESTABLISHMENT &middot; CORPORATE ADVISORY &middot; COMMERCIAL AGREEMENTS</p>
                         <h3 class="practice-title">Corporate &amp; Commercial</h3>
                         <p class="practice-description">
-                            Legal Support for Business and Commercial Transactions.
+                            Legal support for businesses and commercial transactions, from incorporation to the agreement.
                         </p>
-                        <p class="practice-description">The firm advises businesses, founders and investors on business establishment, corporate documentation and commercial transactions. Its work includes assistance with incorporation, the preparation and review of commercial agreements, corporate advisory and regulatory compliance matters.</p>
-                        <p class="practice-services-label">Services include:</p>
-                        <ul class="practice-sub">
-                            <li>Business registration and incorporation</li>
-                            <li>Corporate advisory</li>
-                            <li>Drafting and review of commercial agreements</li>
-                            <li>Corporate documentation</li>
-                            <li>Regulatory advisory and compliance</li>
-                            <li>Business and transactional legal support</li>
-                        </ul>
+                        <div class="practice-more" hidden>
+                            <p class="practice-description">The firm advises businesses, founders and investors on business establishment, corporate documentation and commercial transactions. Its work includes assistance with incorporation, the preparation and review of commercial agreements, corporate advisory and regulatory compliance matters.</p>
+                            <p class="practice-services-label">Services include:</p>
+                            <ul class="practice-sub">
+                                <li>Business registration and incorporation</li>
+                                <li>Corporate advisory</li>
+                                <li>Drafting and review of commercial agreements</li>
+                                <li>Corporate documentation</li>
+                                <li>Regulatory advisory and compliance</li>
+                                <li>Business and transactional legal support</li>
+                            </ul>
+                        </div>
+                        <button class="practice-more-btn" type="button" aria-expanded="false">See more</button>
                     </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Corporate &amp;amp; Commercial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Corporate and Commercial"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
 
                 <div class="practice-row reveal" role="listitem">
                     <span class="practice-number">04</span>
                     <div class="practice-info">
-                        <p class="practice-kicker">ALTERNATIVE DISPUTE RESOLUTION &middot; NEGOTIATION &middot; SETTLEMENT</p>
-                        <h3 class="practice-title">Arbitration &amp; Mediation</h3>
-                        <p class="practice-description">
-                            Advice and Support in Dispute Resolution.
-                        </p>
-                        <p class="practice-description">Depending on the nature of a dispute, the parties&rsquo; agreements and the applicable law, alternative dispute resolution may provide an appropriate route to resolving disagreements. The firm advises clients on arbitration and mediation, assists with negotiations and settlement arrangements, and provides legal support in relevant proceedings.</p>
-                        <p class="practice-services-label">Services include:</p>
-                        <ul class="practice-sub">
-                            <li>Arbitration-related legal advice and representation</li>
-                            <li>Mediation support</li>
-                            <li>Negotiation and settlement documentation</li>
-                            <li>Review of arbitration agreements and dispute-resolution clauses</li>
-                            <li>Advice on appropriate dispute-resolution processes</li>
-                        </ul>
-                    </div>
-                    <a class="practice-arrow" href="#contact" aria-label="Enquire about Arbitration &amp;amp; Mediation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-
-                <div class="practice-row reveal" role="listitem">
-                    <span class="practice-number">05</span>
-                    <div class="practice-info">
-                        <p class="practice-kicker">NOTARIAL ATTESTATION &middot; CERTIFICATION &middot; DOCUMENT EXECUTION</p>
                         <h3 class="practice-title">Notary Services</h3>
                         <p class="practice-description">
-                            Notarial Attestation and Document Certification.
+                            Notarial attestation and certification of documents, including for use abroad.
                         </p>
-                        <p class="practice-description">The firm provides notarial services involving the attestation, authentication and certification of documents, subject to applicable requirements. Requests involving documents intended for use outside Nigeria are considered with regard to the requirements of the receiving authority and relevant jurisdiction.</p>
-                        <p class="practice-services-label">Services include:</p>
-                        <ul class="practice-sub">
-                            <li>Powers of attorney</li>
-                            <li>Affidavits and statutory declarations</li>
-                            <li>Document attestation</li>
-                            <li>Certification of documents</li>
-                            <li>Instruments of protest</li>
-                            <li>Notarial documentation for domestic and international use, subject to applicable requirements</li>
-                        </ul>
+                        <div class="practice-more" hidden>
+                            <p class="practice-description">The firm provides notarial services involving the attestation, authentication and certification of documents, subject to applicable requirements. Requests involving documents intended for use outside Nigeria are considered with regard to the requirements of the receiving authority and relevant jurisdiction.</p>
+                            <p class="practice-services-label">Services include:</p>
+                            <ul class="practice-sub">
+                                <li>Powers of attorney</li>
+                                <li>Affidavits and statutory declarations</li>
+                                <li>Document attestation</li>
+                                <li>Certification of documents</li>
+                                <li>Instruments of protest</li>
+                                <li>Notarial documentation for domestic and international use, subject to applicable requirements</li>
+                            </ul>
+                        </div>
+                        <button class="practice-more-btn" type="button" aria-expanded="false">See more</button>
                     </div>
                     <a class="practice-arrow" href="#contact" aria-label="Enquire about Notary Services"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
@@ -2419,18 +2432,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="team-card reveal">
-                    <div class="team-portrait"><span>VA</span></div>
-                    <div class="team-head">
-                        <h3 class="team-name">Victor A. Aigbe, Esq.</h3>
-                        <p class="team-role">Legal Practitioner</p>
-                        <p class="team-bio">Victor A. Aigbe, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
-                        <button class="team-more" type="button" aria-expanded="false">See more</button>
-                        <div class="team-extra" hidden>
-                            <p>His work at the firm runs alongside the counsel conducting each matter.</p>
-                        </div>
-                    </div>
-                </article>
+                
                 <article class="team-card reveal">
                     <div class="team-portrait"><img src="img/team-ogunrinde.jpg" alt="Oluwatimilehin A. Ogunrinde, Associate at O. Abayomi &amp; Associates" width="700" height="875" loading="lazy" decoding="async"></div>
                     <div class="team-head">
@@ -2444,7 +2446,19 @@
                     </div>
                 </article>
                 <article class="team-card reveal">
-                    <div class="team-portrait"><span>FO</span></div>
+                    <div class="team-portrait"><span>VA</span></div>
+                    <div class="team-head">
+                        <h3 class="team-name">Victor A. Aigbe, Esq.</h3>
+                        <p class="team-role">Legal Practitioner</p>
+                        <p class="team-bio">Victor A. Aigbe, Esq. is a legal practitioner with the firm, contributing to client matters and the preparation of legal work.</p>
+                        <button class="team-more" type="button" aria-expanded="false">See more</button>
+                        <div class="team-extra" hidden>
+                            <p>His work at the firm runs alongside the counsel conducting each matter.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="team-card reveal">
+                    <div class="team-portrait has-photo"><img src="img/team-olowe.jpg" alt="Feranmi Victoria Olowe, Associate at O. Abayomi &amp; Associates" width="700" height="875" loading="lazy" decoding="async"></div>
                     <div class="team-head">
                         <h3 class="team-name">Feranmi Victoria Olowe</h3>
                         <p class="team-role">Associate</p>
@@ -3091,6 +3105,21 @@ document.querySelectorAll('.see-more').forEach(function(a){
     a.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 });
+</script>
+
+<script>
+/* Practice rows fold their detail until it is asked for */
+(function(){
+  document.querySelectorAll('.practice-more-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var box = btn.parentElement.querySelector('.practice-more');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      btn.textContent = open ? 'See more' : 'See less';
+      if(box) box.hidden = open;
+    });
+  });
+})();
 </script>
 
 <script>
