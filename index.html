@@ -643,6 +643,10 @@
       font-size:1.06rem;
       line-height:1.86;
     }
+    .firm-more[hidden]{display:none}
+    .firm-more p + p{margin-top:1.4em}
+    .firm-copy .firm-see-more{display:flex;margin-top:22px}
+    .firm-copy .statement-link{margin-top:26px}
     .firm-divider{display:none}
     .see-more{
       display:inline-flex;align-items:center;gap:8px;
@@ -898,56 +902,6 @@
       .statement-label{padding-top:0}
       .statement-mark{font-size:14rem;bottom:-2.4rem}
       .statement::before{inset:9px}
-    }
-
-    /* =====================================================================
-       DISPUTE RESOLUTION
-       ===================================================================== */
-    .dispute{
-      padding-block:var(--pad);
-      background:var(--ink-2);
-      border-bottom:1px solid var(--line-soft);
-    }
-    .dispute-header{margin-bottom:clamp(40px,5vw,64px);max-width:760px}
-    .dispute-panels{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      border-top:1px solid var(--line);
-    }
-    .dispute-panel{
-      padding:38px clamp(18px,2.4vw,36px) 8px;
-      border-right:1px solid var(--line-soft);
-      transition:background .5s var(--ease-soft);
-    }
-    .dispute-panel:last-child{border-right:0}
-    .dispute-panel:hover{background:rgba(110,31,43,.10)}
-    .dispute-panel-icon{display:none}
-    .dispute-panel::before{
-      display:block;
-      font-family:var(--font-serif);
-      font-size:.95rem;letter-spacing:.12em;
-      color:var(--gold);
-      margin-bottom:22px;
-    }
-    .dispute-panel:nth-child(1)::before{content:'I'}
-    .dispute-panel:nth-child(2)::before{content:'II'}
-    .dispute-panel:nth-child(3)::before{content:'III'}
-    .dispute-panel-title{
-      font-family:var(--font-serif);
-      font-size:clamp(1.25rem,1.8vw,1.5rem);
-      font-weight:400;letter-spacing:.01em;
-      color:var(--ivory);
-      margin-bottom:12px;
-      text-transform:none;
-    }
-    .dispute-panel-copy{font-size:.94rem;line-height:1.8;color:var(--muted)}
-    @media (max-width:880px){
-      .dispute-panels{grid-template-columns:1fr}
-      .dispute-panel{
-        padding:30px 0;
-        border-right:0;border-bottom:1px solid var(--line-soft);
-      }
-      .dispute-panel:last-child{border-bottom:0}
-      .dispute-panel::before{margin-bottom:14px}
     }
 
     /* =====================================================================
@@ -1970,6 +1924,18 @@
     @media (max-width:759px){
       .team-card:not(.open) .team-bio{-webkit-line-clamp:3}
     }
+
+    /* ---- body copy is set justified, at the client's request ---- */
+    .hero-copy,.section-subtitle,.firm-copy p,.practice-description,.practice-note,
+    .team-bio,.team-extra p,.why-copy,.step-copy,.statement-copy,
+    .location-sub,.hours-note{
+      text-align:justify;
+      text-align-last:left;
+      text-justify:inter-word;
+      hyphens:auto;
+      -webkit-hyphens:auto;
+      hyphenate-limit-chars:6 3 3;
+    }
 </style>
 <script>
 /* set the theme before the first paint, straight from the device, so there is no flash */
@@ -2095,13 +2061,12 @@
             <p class="section-subtitle reveal">O. Abayomi &amp; Associates provides legal advisory, transactional and dispute resolution services to individuals, businesses and institutions.</p>
             <div class="firm-grid">
                 <div class="firm-copy reveal">
-                    <p>
-                        The firm handles contentious and non contentious matters across litigation, property transactions, corporate and commercial practice, arbitration, mediation and notarial services.
-                        <br><br>
-                        Based in Ibadan, the firm receives instructions from clients across Oyo State, other parts of Nigeria and persons resident abroad. Consultations can be arranged remotely where necessary.
-                        <br><br>
-                        The firm approaches each instruction with careful consideration of the facts, applicable law and the work required.
-                    </p>
+                    <p>The firm handles contentious and non contentious matters across litigation, property transactions, corporate and commercial practice, arbitration, mediation and notarial services.</p>
+                    <div class="firm-more" hidden>
+                        <p>Based in Ibadan, the firm receives instructions from clients across Oyo State, other parts of Nigeria and persons resident abroad. Consultations can be arranged remotely where necessary.</p>
+                        <p>The firm approaches each instruction with careful consideration of the facts, applicable law and the work required.</p>
+                    </div>
+                    <button class="practice-more-btn firm-see-more" type="button" aria-expanded="false">See more</button>
                     <div class="firm-divider" aria-hidden="true"></div>
                     <a href="#practice" class="statement-link">Explore Our Practice Areas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
@@ -2326,34 +2291,6 @@
                     </div>
                 </article>
             </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ DISPUTE RESOLUTION ============ -->
-    <section class="dispute" id="dispute" aria-label="Dispute resolution">
-        <div class="container">
-            <div class="dispute-header">
-                <p class="section-label reveal">RESOLVING LEGAL DISAGREEMENTS</p>
-                <h2 class="section-title reveal">The Process Should<br><em>Reflect the Dispute.</em></h2>
-                <p class="section-subtitle reveal">The appropriate approach to resolving a dispute depends on its subject matter, the parties involved, the remedies sought, any relevant agreement and the applicable law. The firm advises clients on available processes and provides legal support in litigation, arbitration and mediation.</p>
-            </div>
-            <div class="dispute-panels">
-                <div class="dispute-panel reveal">
-                    <i class="fa-solid fa-handshake dispute-panel-icon" aria-hidden="true"></i>
-                    <h3 class="dispute-panel-title">Mediation</h3>
-                    <p class="dispute-panel-copy">Mediation is a facilitated process in which parties seek to reach a mutually acceptable resolution with the assistance of a neutral third party. The firm supports clients in evaluating settlement proposals, preparing for mediation and documenting agreed terms.</p>
-                </div>
-                <div class="dispute-panel reveal reveal-delay-2">
-                    <i class="fa-solid fa-scale-balanced dispute-panel-icon" aria-hidden="true"></i>
-                    <h3 class="dispute-panel-title">Arbitration</h3>
-                    <p class="dispute-panel-copy">Arbitration involves the submission of a dispute to an independent arbitrator or tribunal for determination in accordance with the parties&rsquo; agreement and applicable law. The firm advises and represents clients in arbitration-related matters, including the preparation of claims, responses and supporting documentation.</p>
-                </div>
-                <div class="dispute-panel reveal">
-                    <i class="fa-solid fa-gavel dispute-panel-icon" aria-hidden="true"></i>
-                    <h3 class="dispute-panel-title">Litigation</h3>
-                    <p class="dispute-panel-copy">Litigation provides a formal process for resolving disputes through the courts. Where court proceedings are appropriate or necessary, the firm advises and represents clients through the relevant stages, including the preparation of court processes, trial and subsequent proceedings, where applicable.</p>
-                </div>
             </div>
         </div>
     </section>
@@ -2616,10 +2553,9 @@
                             <label class="form-label" for="service">Legal Service</label>
                             <select class="form-select" id="service" name="Service Required" required>
                                 <option value="" selected disabled>Select a legal service.</option>
-                                <option value="Litigation">Litigation</option>
+                                <option value="Dispute Resolution">Dispute Resolution</option>
                                 <option value="Real Estate &amp; Construction">Real Estate &amp; Construction</option>
                                 <option value="Corporate &amp; Commercial">Corporate &amp; Commercial</option>
-                                <option value="Arbitration &amp; Mediation">Arbitration &amp; Mediation</option>
                                 <option value="Notary Services">Notary Services</option>
                                 <option value="General Enquiry">General Enquiry</option>
                             </select>
@@ -2684,10 +2620,9 @@
                 <div class="footer-col">
                     <h3 class="footer-col-title">AREAS OF PRACTICE</h3>
                     <ul>
-                        <li><a href="#practice">Litigation</a></li>
+                        <li><a href="#practice">Dispute Resolution</a></li>
                         <li><a href="#practice">Real Estate &amp; Construction</a></li>
                         <li><a href="#practice">Corporate &amp; Commercial</a></li>
-                        <li><a href="#practice">Arbitration &amp; Mediation</a></li>
                         <li><a href="#practice">Notary Services</a></li>
                     </ul>
                 </div>
@@ -3113,7 +3048,7 @@ document.querySelectorAll('.see-more').forEach(function(a){
   document.querySelectorAll('.practice-more-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
       var open = btn.getAttribute('aria-expanded') === 'true';
-      var box = btn.parentElement.querySelector('.practice-more');
+      var box = btn.parentElement.querySelector('.practice-more, .firm-more');
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       btn.textContent = open ? 'See more' : 'See less';
       if(box) box.hidden = open;
